@@ -264,7 +264,7 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-navy-foreground/75 sm:flex-row">
           <p>© 2026 {siteInfo.fullBrand}. All rights reserved.</p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-5">
             <Link href="/privacy" className="transition hover:text-white">
               Privacy Policy
             </Link>
@@ -276,6 +276,17 @@ export function SiteFooter() {
             </Link>
           </div>
         </div>
+        <p className="mt-4 text-center text-[11px] tracking-wide text-navy-foreground/65">
+          Developed by{" "}
+          <a
+            href="https://merlinflow.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-gold/90 underline-offset-4 transition hover:text-gold hover:underline"
+          >
+            Merlinflow Technologies Pvt Ltd
+          </a>
+        </p>
       </div>
     </footer>
   );
