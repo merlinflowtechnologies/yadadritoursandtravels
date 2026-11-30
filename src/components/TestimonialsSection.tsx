@@ -63,7 +63,8 @@ const tripSuggestions = [
   "Tirupati Tour Package",
   "Swarnagiri & Surendrapuri",
   "Hyderabad Local Sightseeing",
-  "Outstation Family Trip",
+  "Vijayawada / Vizag Outstation",
+  "Badrinath / Kedarnath Yatra",
 ];
 
 const ratingLabels: Record<number, string> = {
@@ -102,7 +103,7 @@ export function TestimonialsSection() {
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
   const [trip, setTrip] = useState(tripSuggestions[0]);
-  const [vehicle, setVehicle] = useState("SUVs");
+  const [vehicle, setVehicle] = useState<string>(vehiclePreferences[3]);
   const [quote, setQuote] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [justSubmitted, setJustSubmitted] = useState<MockReview | null>(null);

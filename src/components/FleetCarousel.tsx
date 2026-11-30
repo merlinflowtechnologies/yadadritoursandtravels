@@ -2,14 +2,23 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
+  ArrowRight,
   Briefcase,
   ChevronLeft,
   ChevronRight,
+  Clock,
+  MessageCircle,
   Snowflake,
   Users,
 } from "lucide-react";
-import { buildWhatsAppEnquiryUrl, fleetCategories } from "@/data/siteData";
+import {
+  buildWhatsAppEnquiryUrl,
+  fareDisclaimer,
+  fleetCategories,
+  localHourlyPackages,
+} from "@/data/siteData";
 import { MotionPreset, PageMotion } from "./PageMotion";
 import { Tilt3DCard } from "./Tilt3DCard";
 
@@ -29,10 +38,10 @@ export function FleetCarousel({
   };
 
   return (
-    <section className="bg-muted/60 py-16 md:py-24">
+    <section id="choose-ride" className="scroll-mt-24 bg-muted/60 py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <PageMotion preset={motionPreset}>
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.22em] text-gold">
                 OUR VEHICLE FLEET
@@ -41,8 +50,9 @@ export function FleetCarousel({
                 Choose Your Ride
               </h2>
               <p className="mt-2 max-w-2xl text-base text-muted-foreground">
-                Vehicle categories for every group size. Ask us for current
-                models and availability.
+                Explore clean, AC chauffeur-driven cabs with approximate
+                starting fares for local &amp; outstation travel. Final exact
+                quote confirmed on Call or WhatsApp.
               </p>
             </div>
 
@@ -79,47 +89,70 @@ export function FleetCarousel({
         >
           {fleetCategories.map((vehicle, idx) => {
             const waUrl = buildWhatsAppEnquiryUrl(
-              `Hello Yadadri Tours & Travels, I'd like to enquire about ${vehicle.title} availability and rates.`
+              `Hello Yadadri Tours & Travels, I'd like to enquire about ${vehicle.title} (${vehicle.models}) availability and quote.`
             );
             return (
               <PageMotion
-                key={vehicle.title}
+                key={vehicle.slug}
                 preset={motionPreset}
                 index={idx}
                 delayMs={Math.min(idx * 55, 280)}
                 className={
-                  grid ? "flex" : "min-w-[295px] sm:min-w-[340px] snap-start flex"
+                  grid
+                    ? "flex"
+                    : "min-w-[min(84vw,305px)] sm:min-w-[340px] md:min-w-[350px] snap-start flex"
                 }
               >
                 <Tilt3DCard
                   maxTilt={motionPreset === "cruise" ? 5 : 7}
                   className="group flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+                  <Link
+                    href={`/fleet/${vehicle.slug}`}
+                    className="relative aspect-[16/10] w-full overflow-hidden bg-muted block"
+                  >
                     <Image
                       src={vehicle.image}
-                      alt={vehicle.title}
+                      alt={`${vehicle.title} – ${vehicle.models}`}
                       fill
-                      className="object-cover transition duration-500 group-hover:scale-105"
-                      sizes="(max-width: 768px) 90vw, 340px"
+                      className="object-cover transition duration-700 group-hover:scale-110"
+                      sizes="(max-width: 768px) 90vw, 350px"
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                     />
-                  </div>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                    />
+                    <span className="glass pointer-events-none absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white">
+                      Approx from {vehicle.approxLocal8hr}
+                    </span>
+                    <span className="glass pointer-events-none absolute bottom-3 right-3 inline-flex translate-y-2 items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold text-white opacity-0 shadow-soft transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                      Chauffeur Ready
+                    </span>
+                  </Link>
+
                   <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-2xl font-bold text-navy">
-                      {vehicle.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-muted-foreground">
+                    <div>
+                      <h3 className="font-display text-2xl font-bold text-navy">
+                        {vehicle.title}
+                      </h3>
+                      <p className="text-xs font-semibold text-gold">
+                        {vehicle.models}
+                      </p>
+                    </div>
+
+                    <p className="mt-2 text-sm text-muted-foreground">
                       {vehicle.description}
                     </p>
 
                     <div className="mt-4 space-y-2 border-t border-border pt-4 text-xs font-medium text-foreground/85">
                       <div className="flex items-center gap-2">
                         <Users className="h-3.5 w-3.5 text-gold" />
-                        <span>{vehicle.seats}</span>
+                        <span>{vehicle.seats} Passengers</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <Briefcase className="h-3.5 w-3.5 text-gold" />
@@ -131,14 +164,45 @@ export function FleetCarousel({
                       </div>
                     </div>
 
-                    <div className="mt-auto pt-5">
+                    <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl border border-primary/25 bg-primary/10 p-2.5">
+                      <div>
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-navy/70">
+                          8Hr / 80Km Approx
+                        </span>
+                        <span className="font-display text-lg font-bold text-navy">
+                          {vehicle.approxLocal8hr}
+                        </span>
+                      </div>
+                      <div className="border-l border-primary/25 pl-2.5">
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-navy/70">
+                          Outstation Approx
+                        </span>
+                        <span className="font-display text-lg font-bold text-navy">
+                          {vehicle.approxOutstationPerKm}
+                        </span>
+                      </div>
+                    </div>
+
+                    <p className="mt-2.5 text-[11px] font-medium text-muted-foreground">
+                      {vehicle.availabilityNote}
+                    </p>
+
+                    <div className="mt-auto flex items-center gap-2 pt-5">
+                      <Link
+                        href={`/fleet/${vehicle.slug}`}
+                        className="btn-spring inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-navy/20 bg-background px-3.5 py-2.5 text-xs font-semibold text-navy transition hover:border-primary hover:bg-primary/10"
+                      >
+                        <span>Explore Vehicle</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
                       <a
                         href={waUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-navy shadow-gold transition-transform hover:scale-[1.03]"
+                        className="btn-spring inline-flex items-center justify-center gap-1.5 rounded-full bg-gold px-4 py-2.5 text-xs font-bold text-navy shadow-gold transition-transform hover:scale-[1.03]"
                       >
-                        Enquire Now
+                        <MessageCircle className="h-3.5 w-3.5" />
+                        <span>Get Quote</span>
                       </a>
                     </div>
                   </div>
@@ -147,6 +211,90 @@ export function FleetCarousel({
             );
           })}
         </div>
+
+        {/* Local Hourly Rental Packages Reference Strip (4Hr/8Hr/12Hr) */}
+        <PageMotion preset={motionPreset} delayMs={100}>
+          <div
+            id="local-packages"
+            className="mt-10 scroll-mt-28 rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8"
+          >
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-gold">
+                  <Clock className="h-3.5 w-3.5" />
+                  <span>LOCAL HOURLY PACKAGES</span>
+                </div>
+                <h3 className="mt-1.5 font-display text-3xl font-bold text-navy">
+                  Hyderabad &amp; Yadadri Local Cab Packages
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Flexible hourly slabs with approximate starting rates for city
+                  meetings, shopping, hospital visits, and temple circuits.
+                </p>
+              </div>
+              <Link
+                href="/fleet"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition hover:text-gold"
+              >
+                <span>Explore all 9 vehicle tiers</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {localHourlyPackages.map((plan) => {
+                const planWa = buildWhatsAppEnquiryUrl(
+                  `Hello Yadadri Tours & Travels, please confirm the exact quote for the ${plan.label} local cab package.`
+                );
+                return (
+                  <div
+                    key={plan.code}
+                    className="flex flex-col rounded-2xl border border-border bg-muted/45 p-5 transition hover:border-primary/50"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display text-2xl font-bold text-navy">
+                        {plan.label}
+                      </span>
+                      <span className="rounded-full bg-gold/20 px-2.5 py-0.5 text-[11px] font-bold text-navy">
+                        Approx Slab
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {plan.subtitle}
+                    </p>
+                    <div className="mt-4 space-y-2 border-t border-border pt-3">
+                      {plan.approxRates.map((rate) => (
+                        <div
+                          key={rate.label}
+                          className="flex items-center justify-between text-xs"
+                        >
+                          <span className="font-semibold text-navy/85">
+                            {rate.label}
+                          </span>
+                          <span className="font-bold text-navy">
+                            {rate.price}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    <a
+                      href={planWa}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-spring mt-4 inline-flex items-center justify-center gap-1.5 rounded-full bg-gold px-4 py-2 text-xs font-bold text-navy shadow-sm hover:scale-[1.02]"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      Confirm {plan.label} Quote
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="mt-4 text-center text-[11px] text-muted-foreground">
+              {fareDisclaimer}
+            </p>
+          </div>
+        </PageMotion>
       </div>
     </section>
   );

@@ -40,7 +40,7 @@ export function PageBanner({
       : null;
 
   return (
-    <section className="bg-gradient-navy pb-14 pt-32 text-navy-foreground md:pb-18 md:pt-36">
+    <section className="bg-gradient-navy pb-12 pt-28 text-navy-foreground sm:pt-32 md:pb-18 md:pt-40">
       {breadcrumbJsonLd && <JsonLd data={breadcrumbJsonLd} />}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <PageMotion preset={motionPreset}>
@@ -59,7 +59,7 @@ export function PageBanner({
           <span className="text-xs font-bold uppercase tracking-[0.22em] text-gold">
             {eyebrow}
           </span>
-          <h1 className="mt-2 font-display text-4xl font-bold text-white md:text-6xl">
+          <h1 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl lg:text-6xl">
             {title}
           </h1>
           <p className="mt-3 max-w-2xl text-base text-navy-foreground/80">

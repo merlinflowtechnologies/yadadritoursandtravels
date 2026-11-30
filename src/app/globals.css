@@ -57,18 +57,114 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-manrope), system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+img,
+video {
+  max-inline-size: 100%;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-cormorant), Georgia, serif;
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+@media (pointer: coarse) {
+  :where(nav a, input:not([type="checkbox"], [type="radio"]), select, textarea, .touch-target) {
+    min-block-size: 44px;
+  }
+}
+
+.table-scroll-wrap {
+  container-type: inline-size;
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
+@container (width >= 600px) {
+  .responsive-card-table {
+    min-inline-size: 600px;
+  }
+}
+
+@container (width < 600px) {
+  .responsive-card-table,
+  .responsive-card-table tbody,
+  .responsive-card-table tr,
+  .responsive-card-table th,
+  .responsive-card-table td {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .responsive-card-table thead {
+    display: none;
+  }
+
+  .responsive-card-table tbody tr {
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .responsive-card-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .responsive-card-table tbody th.table-card-title {
+    padding: 0 0 0.5rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+    text-align: left;
+  }
+
+  .responsive-card-table tbody td.table-card-cell {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.3rem 0;
+    text-align: right;
+  }
+
+  .responsive-card-table tbody td.table-card-cell[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    text-align: left;
+  }
+
+  .responsive-card-table tbody td.table-card-action {
+    padding: 0.6rem 0 0;
+    text-align: left;
+  }
+
+  .responsive-card-table tbody td.table-card-action > a {
+    display: inline-flex;
+    inline-size: 100%;
+    justify-content: center;
+    min-block-size: 40px;
+  }
 }
 
 .bg-gold {
@@ -133,14 +229,6 @@ h3 {
   }
 }
 
-.animate-float-3d {
-  animation: float3d 7s ease-in-out infinite;
-}
-
-.animate-float-3d-inset {
-  animation: float3dInset 6s ease-in-out infinite;
-}
-
 @keyframes kenburns {
   0%,
   100% {
@@ -151,14 +239,166 @@ h3 {
   }
 }
 
-.animate-kenburns {
-  animation: kenburns 14s ease-in-out infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .animate-float-3d {
+    animation: float3d 7s ease-in-out infinite;
+  }
+
+  .animate-float-3d-inset {
+    animation: float3dInset 6s ease-in-out infinite;
+  }
+
+  .animate-kenburns {
+    animation: kenburns 14s ease-in-out infinite;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-float-3d,
-  .animate-float-3d-inset,
-  .animate-kenburns {
-    animation: none;
+/* Interactive feedback & focus visibility */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+:where(button, a.btn-spring) {
+  transition: transform 160ms ease-out, box-shadow 180ms ease-out, filter 180ms ease-out;
+}
+
+:where(button, a.btn-spring):active {
+  transform: scale(0.97);
+}
+
+/* Scroll progress indicator (CSS scroll-driven with JS fallback) */
+@keyframes highway-progress {
+  from {
+    transform: scaleX(0);
   }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.highway-progress-bar {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background-image: linear-gradient(90deg, oklch(75% 0.13 75), oklch(82% 0.15 80), oklch(73% 0.15 62));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .highway-progress-bar {
+      animation: highway-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Hero entrance, highway cruising, and cab animations */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes doorLeftOpen {
+  0% {
+    transform: perspective(1100px) rotateY(0deg);
+    opacity: 0.96;
+  }
+  70% {
+    transform: perspective(1100px) rotateY(-78deg);
+    opacity: 0.65;
+  }
+  100% {
+    transform: perspective(1100px) rotateY(-92deg);
+    opacity: 0;
+  }
+}
+
+@keyframes doorRightOpen {
+  0% {
+    transform: perspective(1100px) rotateY(0deg);
+    opacity: 0.96;
+  }
+  70% {
+    transform: perspective(1100px) rotateY(78deg);
+    opacity: 0.65;
+  }
+  100% {
+    transform: perspective(1100px) rotateY(92deg);
+    opacity: 0;
+  }
+}
+
+@keyframes orbDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+@keyframes beaconRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  75%,
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  100% {
+    transform: translate3d(220%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-hero-enter {
+    animation: heroEnter 640ms ease-out both;
+    animation-timing-function: linear(0, 0.45 16%, 1.04 52%, 0.99 78%, 1);
+  }
+
+  .animate-door-left {
+    transform-origin: left center;
+    animation: doorLeftOpen 1100ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
+  }
+
+  .animate-door-right {
+    transform-origin: right center;
+    animation: doorRightOpen 1100ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
+  }
+
+  .animate-orb-drift {
+    animation: orbDrift 8s ease-in-out infinite;
+  }
+
+  .animate-beacon-ring {
+    animation: beaconRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  .animate-shimmer-auto {
+    animation: shimmerSweep 4.5s ease-in-out infinite;
+  }
+}
+
+/* Global pause toggle (WCAG 2.2.2 Pause, Stop, Hide) */
+[data-motion="paused"] *,
+[data-motion="paused"] *::before,
+[data-motion="paused"] *::after {
+  animation-play-state: paused !important;
 }

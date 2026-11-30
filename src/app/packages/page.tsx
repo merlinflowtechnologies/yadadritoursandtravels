@@ -1,27 +1,31 @@
 import type { Metadata } from "next";
 import { PageBanner } from "@/components/PageBanner";
 import {
+  HyderabadSightseeingSection,
   PilgrimageSection,
   TourPackagesGridSection,
 } from "@/components/TravelSections";
 import { ContactSection } from "@/components/ContactSection";
 
 export const metadata: Metadata = {
-  title: "Yadadri, Srisailam, Tirupati & Family Tour Packages",
+  title:
+    "Yadadri, Srisailam, Tirupati, Badrinath, Kedarnath & Amarnath Tour Packages",
   description:
-    "Explore customized Family Tours, Spiritual Temple Tours, Weekend Getaways, Holiday Packages, City Sightseeing, and Group Tours from Yadadri & Hyderabad.",
+    "Explore customized Family Tours, Spiritual Temple Tours including Badrinath, Kedarnath & Amarnath Yatras, Weekend Getaways, City Sightseeing, and Group Tours from Yadadri & Hyderabad.",
   keywords: [
     "Yadadri temple tour package",
     "Srisailam 2 day tour package Hyderabad",
     "Tirupati family tour package",
+    "Badrinath Yatra cab package Hyderabad",
+    "Kedarnath Yatra Tempo Traveller Hyderabad",
+    "Amarnath Yatra group tour Hyderabad",
     "Swarnagiri and Surendrapuri cab package",
-    "Telangana weekend getaway packages",
   ],
   alternates: { canonical: "/packages" },
   openGraph: {
-    title: "Tour Packages & Pilgrimage Circuits | Yadadri Tours & Travels",
+    title: "Tour Packages & All-India Pilgrimage Circuits | Yadadri Tours & Travels",
     description:
-      "Family tours, spiritual temple circuits, weekend escapes, and customized group itineraries.",
+      "Family tours, South & Himalayan spiritual temple yatras including Badrinath, Kedarnath & Amarnath, and customized group itineraries.",
     url: "/packages",
   },
 };
@@ -32,14 +36,15 @@ export default function PackagesPage() {
       <PageBanner
         eyebrow="TOUR PACKAGES"
         title="Find Your Perfect Getaway"
-        description="Package durations and inclusions are shared on enquiry, tailored to your plans."
+        description="Approximate starting fares, durations, stops, and AC cab options — tailored to your travel plans."
         pagePath="/packages"
         pageLabel="Tour Packages"
         motionPreset="unfold"
       />
-      <TourPackagesGridSection motionPreset="unfold" />
+      <HyderabadSightseeingSection motionPreset="unfold" />
       <PilgrimageSection motionPreset="unfold" />
-      <ContactSection motionPreset="unfold" />
+      <TourPackagesGridSection motionPreset="unfold" />
+      <ContactSection motionPreset="unfold" bgClass="bg-background" />
     </>
   );
 }

@@ -29,13 +29,13 @@ export default function FleetPage() {
       <PageBanner
         eyebrow="OUR VEHICLE FLEET"
         title="Choose Your Ride"
-        description="Vehicle categories for every group size. Ask us for current models and availability."
+        description="Clean AC cabs across 9 categories with approximate local & outstation tariffs. Final quote confirmed on Call or WhatsApp."
         pagePath="/fleet"
         pageLabel="Our Fleet"
         motionPreset="cruise"
       />
       <FleetCarousel grid motionPreset="cruise" />
-      <ContactSection motionPreset="cruise" />
+      <ContactSection motionPreset="cruise" bgClass="bg-background" />
     </>
   );
 }

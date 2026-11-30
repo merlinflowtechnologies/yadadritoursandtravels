@@ -1,37 +1,42 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone, ArrowUpRight } from "lucide-react";
 import {
   defaultWhatsAppUrl,
-  footerPackageNames,
-  footerServiceNames,
+  hyderabadSightseeingPackages,
   navLinks,
+  servicesList,
   siteInfo,
 } from "@/data/siteData";
-
-function toAnchorSlug(label: string): string {
-  return label
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
 
 export function SiteFooter() {
   return (
     <footer
       style={{ backgroundColor: "var(--navy)", color: "var(--navy-foreground)" }}
-      className="relative overflow-hidden bg-navy pb-24 pt-16 text-navy-foreground md:pb-12"
+      className="relative overflow-hidden bg-navy pb-28 pt-16 text-navy-foreground md:pb-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           {/* Brand Column */}
-          <div>
-            <Link href="/" className="inline-block">
-              <span className="block font-display text-2xl font-bold tracking-tight text-white">
-                {siteInfo.brandTop}
-              </span>
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-gold">
-                {siteInfo.brandBottom}
-              </span>
+          <div className="md:col-span-2 lg:col-span-1">
+            <Link
+              href="/"
+              aria-label={`${siteInfo.fullBrand} home`}
+              className="inline-block transition-transform hover:scale-[1.02]"
+            >
+              <Image
+                src="/images/logo.png"
+                alt={`${siteInfo.fullBrand} – Travel, Explore, Experience`}
+                width={876}
+                height={464}
+                unoptimized
+                style={{
+                  width: "240px",
+                  height: "auto",
+                  filter: "drop-shadow(0 4px 16px rgba(255, 244, 214, 0.18))",
+                }}
+                className="max-w-full object-contain"
+              />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-navy-foreground/80">
               {siteInfo.footerTagline}
@@ -56,10 +61,10 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Explore Pages */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-gold">
-              Quick Links
+              Explore Pages
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-navy-foreground/85">
               {navLinks.map((item) => (
@@ -75,48 +80,112 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Services (Interactive Links) */}
+          {/* Cabs & Services */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-gold">
-              Services
+              Cabs &amp; Services
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-navy-foreground/85">
-              {footerServiceNames.map((svc) => (
-                <li key={svc}>
+              {servicesList.map((svc) => (
+                <li key={svc.title}>
                   <Link
-                    href={`/services#${toAnchorSlug(svc)}`}
+                    href={svc.exploreHref}
                     className="inline-block transition hover:text-gold"
                   >
-                    {svc}
+                    {svc.title}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/fleet/suvs-innova-crysta"
+                  className="inline-block font-semibold text-gold/95 transition hover:text-gold"
+                >
+                  Innova Crysta Details →
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/fleet/tempo-travellers"
+                  className="inline-block font-semibold text-gold/95 transition hover:text-gold"
+                >
+                  Tempo Traveller Details →
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Packages (Interactive Links) */}
+          {/* Packages & Top Routes */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-gold">
-              Packages
+              Sightseeing &amp; Packages
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-navy-foreground/85">
-              {footerPackageNames.map((pkg) => (
-                <li key={pkg}>
-                  <Link
-                    href={`/packages#${toAnchorSlug(pkg)}`}
-                    className="inline-block transition hover:text-gold"
-                  >
-                    {pkg}
-                  </Link>
-                </li>
-              ))}
+              {hyderabadSightseeingPackages.map((pkg) => {
+                const label =
+                  pkg.slug === "yadadri-swarnagiri-surendrapuri-day-tour"
+                    ? "Yadadri • Surendrapuri • Swarnagiri"
+                    : pkg.slug === "city-sightseeing"
+                      ? "Hyderabad City Sightseeing"
+                      : pkg.title;
+                return (
+                  <li key={pkg.slug}>
+                    <Link
+                      href={`/packages/${pkg.slug}`}
+                      className="inline-block transition hover:text-gold"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
+              <li>
+                <Link
+                  href="/packages/srisailam"
+                  className="inline-block transition hover:text-gold"
+                >
+                  Srisailam Jyotirlinga Tour
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/packages/badrinath"
+                  className="inline-block transition hover:text-gold"
+                >
+                  Badrinath &amp; Kedarnath Yatras
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/destinations/vijayawada"
+                  className="inline-block transition hover:text-gold"
+                >
+                  Hyderabad to Vijayawada Cab
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/destinations/varanasi-ayodhya"
+                  className="inline-block transition hover:text-gold"
+                >
+                  Varanasi &amp; Ayodhya Yatra
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/destinations"
+                  className="inline-block font-semibold text-gold/95 transition hover:text-gold"
+                >
+                  All-India Places &amp; Corridors →
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Contact */}
+          {/* Addresses & Contact */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-gold">
-              Contact
+              Addresses &amp; Contact
             </h4>
             <ul className="mt-4 space-y-3 text-sm text-navy-foreground/85">
               <li>
@@ -136,7 +205,7 @@ export function SiteFooter() {
                   className="inline-flex items-center gap-2 transition hover:text-whatsapp"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0 text-whatsapp" />
-                  <span>Chat on WhatsApp</span>
+                  <span>Chat on WhatsApp (24/7)</span>
                 </a>
               </li>
               <li>
@@ -151,10 +220,25 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/contact"
-                  className="inline-flex items-start gap-2 text-navy-foreground/80 transition hover:text-gold"
+                  className="inline-flex items-start gap-2 text-xs leading-relaxed text-navy-foreground/80 transition hover:text-gold"
                 >
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                  <span>{siteInfo.officeAddress}</span>
+                  <span>
+                    <strong className="text-white">Yadadri Hub:</strong>{" "}
+                    {siteInfo.officeAddress}
+                  </span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-start gap-2 text-xs leading-relaxed text-navy-foreground/80 transition hover:text-gold"
+                >
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                  <span>
+                    <strong className="text-white">Hyderabad Dispatch:</strong>{" "}
+                    {siteInfo.hyderabadDispatchAddress}
+                  </span>
                 </Link>
               </li>
             </ul>

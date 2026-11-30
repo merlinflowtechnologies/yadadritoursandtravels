@@ -3,7 +3,7 @@ import { FleetCarousel } from "@/components/FleetCarousel";
 import {
   AboutUsSection,
   HowItWorksSection,
-  PilgrimageSection,
+  HyderabadSightseeingSection,
   PopularDestinationsSection,
   ServicesSection,
   TourPackagesGridSection,
@@ -36,9 +36,9 @@ export default function HomePage() {
       <HeroBookingSection />
       <ServicesSection />
       <FleetCarousel />
-      <PilgrimageSection />
-      <TourPackagesGridSection />
       <PopularDestinationsSection />
+      <HyderabadSightseeingSection />
+      <TourPackagesGridSection bgClass="bg-background" />
       <WhyChooseUsSection />
       <HowItWorksSection />
       <AboutUsSection />

@@ -113,16 +113,16 @@ export function GallerySection({
           onClick={() => setSelectedTileId(null)}
         >
           <div
-            className="relative w-full max-w-3xl overflow-hidden rounded-3xl bg-navy text-white shadow-2xl"
+            className="relative max-h-[90dvh] w-full max-w-3xl overflow-y-auto overflow-x-hidden rounded-3xl bg-navy text-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               aria-label="Close image preview"
               onClick={() => setSelectedTileId(null)}
-              className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black"
+              className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/65 text-white hover:bg-black"
             >
-              <X className="h-5 w-5" />
+              <X aria-hidden="true" className="h-5 w-5" />
             </button>
             <div className="relative aspect-[16/10] w-full">
               <Image

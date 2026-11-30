@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { mockReviews, siteInfo } from "@/data/siteData";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FloatingContactButtons } from "@/components/FloatingContactButtons";
+import { RoadScrollProgress } from "@/components/RoadScrollProgress";
 import { JsonLd } from "@/components/JsonLd";
 
 const cormorant = localFont({
@@ -56,6 +57,12 @@ const manrope = localFont({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://yadadritoursandtravels.com"),
   title: {
@@ -63,7 +70,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteInfo.fullBrand}`,
   },
   description:
-    "Book Yadadri Tours & Travels for Yadagirigutta Sri Lakshmi Narasimha Swamy darshan cabs, RGIA Hyderabad airport pickup & drop, Innova Crysta & Tempo Traveller rentals, and Srisailam, Tirupati, Shirdi tour packages.",
+    "Book Yadadri Tours & Travels for Yadagirigutta Sri Lakshmi Narasimha Swamy darshan cabs, RGIA Hyderabad airport pickup & drop, Innova Crysta & Tempo Traveller rentals, South India outstation routes, and Srisailam, Tirupati, Shirdi, Badrinath, Kedarnath & Amarnath yatra packages.",
   keywords: [
     "Yadadri Tours and Travels",
     "Yadagirigutta cab booking",
@@ -72,6 +79,8 @@ export const metadata: Metadata = {
     "Yadadri temple tour package",
     "Srisailam cab package from Hyderabad",
     "Tirupati tour package from Hyderabad",
+    "Hyderabad to Vijayawada Vizag Warangal cab",
+    "Badrinath Kedarnath Amarnath Yatra package Hyderabad",
     "Swarnagiri temple cab",
     "Surendrapuri tour cab",
     "Tempo Traveller rental Yadagirigutta",
@@ -123,9 +132,9 @@ const travelAgencyJsonLd = {
   "@type": ["TravelAgency", "LocalBusiness"],
   name: siteInfo.fullBrand,
   description:
-    "24/7 local & outstation cab services, RGIA Hyderabad airport pickups & drops, Tempo Travellers, and Yadagirigutta, Srisailam, Tirupati & Shirdi pilgrimage tour packages.",
+    "24/7 local & outstation cab services, RGIA Hyderabad airport pickups & drops, Tempo Travellers, 28+ Pan-India corridors, and Yadagirigutta, Srisailam, Tirupati, Shirdi, Varanasi, Puri, Rameswaram, Badrinath, Kedarnath & Amarnath pilgrimage tour packages.",
   url: "https://yadadritoursandtravels.com",
-  telephone: "+91-00000-00000",
+  telephone: "+91-63013-48083",
   email: siteInfo.email,
   priceRange: "₹₹",
   areaServed: [
@@ -133,6 +142,11 @@ const travelAgencyJsonLd = {
     { "@type": "City", name: "Hyderabad" },
     { "@type": "State", name: "Telangana" },
     { "@type": "State", name: "Andhra Pradesh" },
+    { "@type": "State", name: "Karnataka" },
+    { "@type": "State", name: "Maharashtra" },
+    { "@type": "State", name: "Tamil Nadu" },
+    { "@type": "State", name: "Uttarakhand" },
+    { "@type": "Country", name: "India" },
   ],
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
@@ -163,9 +177,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${cormorant.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-primary/25 selection:text-navy">
+        <RoadScrollProgress />
         <JsonLd data={travelAgencyJsonLd} />
         <SiteHeader />
         <main className="flex-1">{children}</main>

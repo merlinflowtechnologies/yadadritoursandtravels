@@ -33,7 +33,7 @@ export default function GalleryPage() {
         motionPreset="polaroid"
       />
       <GallerySection motionPreset="polaroid" />
-      <ContactSection motionPreset="polaroid" />
+      <ContactSection motionPreset="polaroid" bgClass="bg-background" />
     </>
   );
 }

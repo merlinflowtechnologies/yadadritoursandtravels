@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   CarFront,
+  Clock,
   Compass,
   Headphones,
   MessageCircle,
@@ -13,13 +14,16 @@ import {
 import {
   aboutPillars,
   buildWhatsAppEnquiryUrl,
+  CardTourItem,
+  fareDisclaimer,
   howItWorksSteps,
+  hyderabadSightseeingPackages,
   pilgrimageTours,
-  popularDestinations,
   servicesList,
   tourPackagesList,
   whyChooseUsItems,
 } from "@/data/siteData";
+import { DestinationsGrid } from "./DestinationsGrid";
 import { MotionPreset, PageMotion } from "./PageMotion";
 import { Tilt3DCard } from "./Tilt3DCard";
 
@@ -50,8 +54,8 @@ export function ServicesSection({
                 Services for Every Journey
               </h2>
               <p className="mt-2 max-w-2xl text-base text-muted-foreground">
-                From a quick city ride to a multi-day pilgrimage, choose the
-                service that fits your trip.
+                Explore local hourly slabs, RGIA airport transfers, one-way drops,
+                and dedicated round-trip cab packages.
               </p>
             </div>
 
@@ -84,9 +88,10 @@ export function ServicesSection({
                   maxTilt={motionPreset === "isometric" ? 10 : 7}
                   className="group flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft"
                 >
-                  <div
+                  <Link
+                    href={service.exploreHref}
                     id={toAnchorSlug(service.title)}
-                    className="relative aspect-[16/10] w-full scroll-mt-28 overflow-hidden bg-muted"
+                    className="relative aspect-[16/10] w-full scroll-mt-28 overflow-hidden bg-muted block"
                   >
                     <Image
                       src={service.image}
@@ -95,23 +100,38 @@ export function ServicesSection({
                       className="object-cover transition duration-500 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     />
-                  </div>
+                    <span className="glass absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-semibold text-white">
+                      {service.tag}
+                    </span>
+                  </Link>
                   <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-2xl font-bold text-navy">
-                      {service.title}
-                    </h3>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h3 className="font-display text-2xl font-bold text-navy">
+                        {service.title}
+                      </h3>
+                      <span className="shrink-0 rounded-full bg-gold/20 px-2.5 py-0.5 text-[11px] font-bold text-navy">
+                        {service.approxStartingFrom}
+                      </span>
+                    </div>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                       {service.description}
                     </p>
-                    <div className="mt-5">
+                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
+                      <Link
+                        href={service.exploreHref}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition hover:text-gold"
+                      >
+                        Explore Details
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
                       <a
                         href={waUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition hover:text-gold"
+                        className="inline-flex items-center gap-1 rounded-full bg-gold/20 px-3 py-1 text-xs font-bold text-navy transition hover:bg-gold"
                       >
-                        Explore More
-                        <ArrowRight className="h-4 w-4" />
+                        <MessageCircle className="h-3.5 w-3.5" />
+                        Book
                       </a>
                     </div>
                   </div>
@@ -120,6 +140,160 @@ export function ServicesSection({
             );
           })}
         </div>
+      </div>
+    </section>
+  );
+}
+
+function TourGridCard({
+  item,
+  index,
+  motionPreset,
+  useSightseeingTitle = false,
+  compact = false,
+  badgeLabel,
+}: {
+  item: CardTourItem;
+  index: number;
+  motionPreset: MotionPreset;
+  useSightseeingTitle?: boolean;
+  compact?: boolean;
+  badgeLabel?: string;
+}) {
+  const title = useSightseeingTitle
+    ? item.sightseeingTitle ?? item.title
+    : item.title;
+  const waUrl = buildWhatsAppEnquiryUrl(
+    `Hello Yadadri Tours & Travels, I'd like details about ${title} (${item.duration}).`
+  );
+
+  return (
+    <PageMotion
+      preset={motionPreset}
+      index={index}
+      delayMs={Math.min(index * 50, 260)}
+      className="flex"
+    >
+      <Tilt3DCard
+        maxTilt={8}
+        className="group flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft"
+      >
+        <Link
+          href={`/packages/${item.slug}`}
+          id={useSightseeingTitle ? undefined : toAnchorSlug(item.title)}
+          className="relative aspect-[4/3] scroll-mt-28 block overflow-hidden bg-muted"
+        >
+          <Image
+            src={item.image}
+            alt={title}
+            fill
+            className="object-cover transition duration-500 group-hover:scale-105"
+            sizes={
+              compact
+                ? "(max-width: 768px) 100vw, 20vw"
+                : "(max-width: 768px) 100vw, 25vw"
+            }
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+          <span className="glass absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white">
+            {badgeLabel ?? `Approx from ${item.approxStartingFrom}`}
+          </span>
+          <span className="absolute bottom-2.5 left-3 inline-flex items-center gap-1 text-[11px] font-semibold text-white/95">
+            <Clock className="h-3 w-3 shrink-0 text-gold" />
+            <span className="truncate">{item.duration}</span>
+          </span>
+        </Link>
+        <div className={`flex flex-1 flex-col ${compact ? "p-4" : "p-5"}`}>
+          <h3
+            className={`font-display font-bold text-navy ${
+              compact ? "text-xl leading-snug" : "text-2xl"
+            }`}
+          >
+            {title}
+          </h3>
+          {!compact && (
+            <p className="mt-1.5 flex-1 text-sm text-muted-foreground">
+              {item.description}
+            </p>
+          )}
+          <p className="mt-2.5 text-[11px] font-semibold text-navy/75">
+            {item.distance} • Starts {item.approxStartingFrom} (approx)
+          </p>
+          <div className="mt-auto flex items-center gap-2 pt-4">
+            <Link
+              href={`/packages/${item.slug}`}
+              className="btn-spring inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-navy/20 bg-background px-3 py-2 text-xs font-semibold text-navy transition hover:border-primary hover:bg-primary/10"
+            >
+              <span>Explore</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-spring inline-flex items-center justify-center rounded-full bg-gold px-3.5 py-2 text-xs font-bold text-navy shadow-gold transition-transform hover:scale-[1.03]"
+            >
+              Book
+            </a>
+          </div>
+        </div>
+      </Tilt3DCard>
+    </PageMotion>
+  );
+}
+
+export function HyderabadSightseeingSection({
+  motionPreset = "reveal3d",
+}: {
+  motionPreset?: MotionPreset;
+}) {
+  return (
+    <section
+      id="hyderabad-sightseeing"
+      className="scroll-mt-24 bg-muted/60 py-16 md:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <PageMotion preset={motionPreset}>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <span className="text-xs font-bold uppercase tracking-[0.22em] text-gold">
+                HYDERABAD SIGHTSEEING CAB PACKAGES
+              </span>
+              <h2 className="mt-2 font-display text-4xl font-bold text-navy md:text-5xl">
+                Hyderabad Sightseeing &amp; Temple Day Tours
+              </h2>
+              <p className="mt-2 text-base text-muted-foreground">
+                One-day private cab packages covering Yadagirigutta, Surendrapuri,
+                Swarnagiri, Ramoji Film City, Wargal Saraswati &amp; Hyderabad
+                city landmarks.
+              </p>
+            </div>
+            <Link
+              href="/packages"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition hover:text-gold"
+            >
+              View all packages
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </PageMotion>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {hyderabadSightseeingPackages.map((item, idx) => (
+            <TourGridCard
+              key={item.slug}
+              item={item}
+              index={idx}
+              motionPreset={motionPreset}
+              useSightseeingTitle
+              compact
+              badgeLabel={`From ${item.approxStartingFrom}`}
+            />
+          ))}
+        </div>
+        <p className="mt-6 text-center text-[11px] text-muted-foreground">
+          {fareDisclaimer}
+        </p>
       </div>
     </section>
   );
@@ -134,72 +308,43 @@ export function PilgrimageSection({
     <section className="bg-background py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <PageMotion preset={motionPreset}>
-          <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-[0.22em] text-gold">
-              SPIRITUAL JOURNEYS
-            </span>
-            <h2 className="mt-2 font-display text-4xl font-bold text-navy md:text-5xl">
-              Pilgrimage &amp; Temple Tours
-            </h2>
-            <p className="mt-2 text-base text-muted-foreground">
-              Travel to sacred places with calm, comfortable and respectful
-              journeys.
-            </p>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <span className="text-xs font-bold uppercase tracking-[0.22em] text-gold">
+                SPIRITUAL JOURNEYS &amp; TEMPLE PACKAGES
+              </span>
+              <h2 className="mt-2 font-display text-4xl font-bold text-navy md:text-5xl">
+                Pilgrimage &amp; Temple Tours
+              </h2>
+              <p className="mt-2 text-base text-muted-foreground">
+                Tap any shrine to view the full darshan itinerary, approximate
+                starting fares, distance, stops covered, and available cab
+                options.
+              </p>
+            </div>
+            <Link
+              href="/packages"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition hover:text-gold"
+            >
+              View all packages
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </PageMotion>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {pilgrimageTours.map((item, idx) => {
-            const waUrl = buildWhatsAppEnquiryUrl(
-              `Hello Yadadri Tours & Travels, I'd like to enquire about a pilgrimage trip to ${item.title}.`
-            );
-            return (
-              <PageMotion
-                key={item.title}
-                preset={motionPreset}
-                index={idx}
-                delayMs={Math.min(idx * 50, 260)}
-                className="flex"
-              >
-                <Tilt3DCard
-                  maxTilt={8}
-                  className="group flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft"
-                >
-                  <div
-                    id={toAnchorSlug(item.title)}
-                    className="relative aspect-[4/3] scroll-mt-28 overflow-hidden bg-muted"
-                  >
-                    <Image
-                      src={item.image}
-                      alt={`${item.title} pilgrimage tour`}
-                      fill
-                      className="object-cover transition duration-500 group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, 25vw"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <h3 className="font-display text-2xl font-bold text-navy">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 flex-1 text-sm text-muted-foreground">
-                      {item.description}
-                    </p>
-                    <div className="mt-4">
-                      <a
-                        href={waUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center rounded-full bg-gold px-4 py-2 text-sm font-semibold text-navy shadow-gold transition-transform hover:scale-[1.03]"
-                      >
-                        Enquire Now
-                      </a>
-                    </div>
-                  </div>
-                </Tilt3DCard>
-              </PageMotion>
-            );
-          })}
+          {pilgrimageTours.map((item, idx) => (
+            <TourGridCard
+              key={item.slug}
+              item={item}
+              index={idx}
+              motionPreset={motionPreset}
+            />
+          ))}
         </div>
+        <p className="mt-6 text-center text-[11px] text-muted-foreground">
+          {fareDisclaimer}
+        </p>
       </div>
     </section>
   );
@@ -207,79 +352,50 @@ export function PilgrimageSection({
 
 export function TourPackagesGridSection({
   motionPreset = "reveal3d",
+  bgClass = "bg-muted/60",
 }: {
   motionPreset?: MotionPreset;
+  bgClass?: string;
 }) {
+  const sightseeingSlugs = new Set(
+    hyderabadSightseeingPackages.map((item) => item.slug)
+  );
+  const distinctPackages = tourPackagesList.filter(
+    (pkg) => !sightseeingSlugs.has(pkg.slug)
+  );
+
   return (
-    <section className="bg-muted/60 py-16 md:py-24">
+    <section className={`${bgClass} py-16 md:py-24`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <PageMotion preset={motionPreset}>
           <div className="max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-[0.22em] text-gold">
-              TOUR PACKAGES
+              CUSTOM &amp; MULTI-DAY TOURS
             </span>
             <h2 className="mt-2 font-display text-4xl font-bold text-navy md:text-5xl">
               Find Your Perfect Getaway
             </h2>
             <p className="mt-2 text-base text-muted-foreground">
-              Package durations and inclusions are shared on enquiry, tailored
-              to your plans.
+              Explore clear itineraries, approximate starting fares, stops
+              covered, and cab options across spiritual, weekend, holiday, hill,
+              and group tours.
             </p>
           </div>
         </PageMotion>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {tourPackagesList.map((pkg, idx) => {
-            const waUrl = buildWhatsAppEnquiryUrl(
-              `Hello Yadadri Tours & Travels, I'd like details about ${pkg.title}.`
-            );
-            return (
-              <PageMotion
-                key={pkg.title}
-                preset={motionPreset}
-                index={idx}
-                delayMs={Math.min(idx * 50, 260)}
-                className="flex"
-              >
-                <Tilt3DCard
-                  maxTilt={8}
-                  className="group flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft"
-                >
-                  <div
-                    id={toAnchorSlug(pkg.title)}
-                    className="relative aspect-[4/3] scroll-mt-28 overflow-hidden bg-muted"
-                  >
-                    <Image
-                      src={pkg.image}
-                      alt={`${pkg.title} with Yadadri Tours & Travels`}
-                      fill
-                      className="object-cover transition duration-500 group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, 25vw"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <h3 className="font-display text-2xl font-bold text-navy">
-                      {pkg.title}
-                    </h3>
-                    <p className="mt-1.5 flex-1 text-sm text-muted-foreground">
-                      {pkg.description}
-                    </p>
-                    <div className="mt-4">
-                      <a
-                        href={waUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center rounded-full bg-gold px-4 py-2 text-sm font-semibold text-navy shadow-gold transition-transform hover:scale-[1.03]"
-                      >
-                        Enquire Now
-                      </a>
-                    </div>
-                  </div>
-                </Tilt3DCard>
-              </PageMotion>
-            );
-          })}
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {distinctPackages.map((pkg, idx) => (
+            <TourGridCard
+              key={pkg.slug}
+              item={pkg}
+              index={idx}
+              motionPreset={motionPreset}
+            />
+          ))}
         </div>
+        <p className="mt-6 text-center text-[11px] text-muted-foreground">
+          {fareDisclaimer}
+        </p>
       </div>
     </section>
   );
@@ -287,62 +403,48 @@ export function TourPackagesGridSection({
 
 export function PopularDestinationsSection({
   motionPreset = "reveal3d",
+  initialExpanded = false,
+  bgClass = "bg-background",
 }: {
   motionPreset?: MotionPreset;
+  initialExpanded?: boolean;
+  bgClass?: string;
 }) {
   return (
-    <section className="bg-background py-16 md:py-24">
+    <section className={`${bgClass} py-16 md:py-24`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <PageMotion preset={motionPreset}>
-          <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-[0.22em] text-gold">
-              POPULAR DESTINATIONS
-            </span>
-            <h2 className="mt-2 font-display text-4xl font-bold text-navy md:text-5xl">
-              Where Will You Go Next?
-            </h2>
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-3xl">
+              <span className="text-xs font-bold uppercase tracking-[0.22em] text-gold">
+                PILGRIMAGE TOURS &amp; ALL-INDIA DESTINATIONS
+              </span>
+              <h2 className="mt-2 font-display text-3xl font-bold text-navy sm:text-4xl md:text-5xl">
+                Where Will You Go Next?
+              </h2>
+              <p className="mt-2 text-base text-muted-foreground">
+                Sacred temples, Char Dhams, Jyotirlingas, and outstation cab
+                services all over India — search any place or tap a region to
+                explore fares and itineraries.
+              </p>
+            </div>
+            <Link
+              href="/destinations"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-navy transition hover:text-gold"
+            >
+              View all India routes
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
           </div>
         </PageMotion>
 
-        <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
-          {popularDestinations.map((dest, idx) => {
-            const waUrl = buildWhatsAppEnquiryUrl(
-              `Hello Yadadri Tours & Travels, I'd like to plan a trip to ${dest.name}.`
-            );
-            return (
-              <PageMotion
-                key={dest.name}
-                preset={motionPreset}
-                index={idx}
-                delayMs={Math.min(idx * 45, 280)}
-              >
-                <Tilt3DCard maxTilt={10} className="rounded-2xl">
-                  <a
-                    href={waUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative block aspect-[3/4] overflow-hidden rounded-2xl shadow-soft"
-                  >
-                    <Image
-                      src={dest.image}
-                      alt={`${dest.name} cab and tour destination`}
-                      fill
-                      className="object-cover transition duration-700 group-hover:scale-110"
-                      sizes="(max-width: 768px) 50vw, 20vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                    <span
-                      style={{ transform: "translateZ(26px)" }}
-                      className="absolute bottom-4 left-4 right-4 font-display text-2xl font-bold text-white drop-shadow-md"
-                    >
-                      {dest.name}
-                    </span>
-                  </a>
-                </Tilt3DCard>
-              </PageMotion>
-            );
-          })}
-        </div>
+        <DestinationsGrid
+          motionPreset={motionPreset}
+          initialExpanded={initialExpanded}
+        />
+        <p className="mt-6 text-center text-[11px] text-muted-foreground">
+          {fareDisclaimer}
+        </p>
       </div>
     </section>
   );
@@ -389,11 +491,11 @@ export function WhyChooseUsSection({
               >
                 <Tilt3DCard
                   maxTilt={7}
-                  className="glass w-full rounded-2xl p-6 transition hover:border-primary/50"
+                  className="glass group w-full rounded-2xl p-6 transition hover:border-primary/50"
                 >
                   <div
                     style={{ transform: "translateZ(22px)" }}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gold text-navy shadow-gold"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gold text-navy shadow-gold transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
                   >
                     <Icon className="h-5 w-5" />
                   </div>
@@ -432,7 +534,16 @@ export function HowItWorksSection({
           </div>
         </PageMotion>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Animated Golden Route Beam connecting the 4 steps on desktop */}
+        <div
+          aria-hidden="true"
+          className="relative mx-auto mt-10 hidden h-1 max-w-4xl overflow-hidden rounded-full bg-border lg:block"
+        >
+          <div className="h-full w-full rounded-full bg-gradient-to-r from-primary/25 via-primary to-primary/25" />
+          <div className="animate-shimmer-auto absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+        </div>
+
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-8 lg:grid-cols-4">
           {howItWorksSteps.map((item, idx) => (
             <PageMotion
               key={item.step}
@@ -492,7 +603,7 @@ export function AboutUsSection({
                 />
               </div>
               <div
-                className={`relative -mt-16 ml-auto mr-4 aspect-[4/3] w-48 overflow-hidden rounded-2xl border-4 border-card shadow-2xl sm:w-60 ${
+                className={`relative -mt-10 ml-auto mr-2 aspect-[4/3] w-40 overflow-hidden rounded-2xl border-4 border-card shadow-2xl sm:-mt-16 sm:mr-4 sm:w-56 md:w-60 ${
                   editorial ? "" : "animate-float-3d-inset"
                 }`}
               >
@@ -521,8 +632,8 @@ export function AboutUsSection({
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
               Yadadri Tours &amp; Travels offers local and outstation cabs,
-              airport transfers, tour packages and pilgrimage journeys —
-              inspired by the devotional spirit of Yadadri.
+              RGIA airport transfers, transparent hourly packages, and sacred
+              pilgrimage journeys — inspired by the devotional spirit of Yadadri.
             </p>
 
             <div className="mt-6 space-y-3.5">

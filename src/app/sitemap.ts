@@ -1,4 +1,10 @@
 import type { MetadataRoute } from "next";
+import {
+  allTourAndPilgrimagePackages,
+  fleetCategories,
+  popularDestinations,
+  servicesList,
+} from "@/data/siteData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://yadadritoursandtravels.com";
@@ -19,6 +25,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
     { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
     { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
+    ...servicesList.map((svc) => ({
+      path: svc.exploreHref,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
+    ...fleetCategories.map((cab) => ({
+      path: `/fleet/${cab.slug}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+    ...allTourAndPilgrimagePackages.map((pkg) => ({
+      path: `/packages/${pkg.slug}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+    ...popularDestinations.map((dest) => ({
+      path: `/destinations/${dest.slug}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
   ];
 
   return entries.map((entry) => ({
