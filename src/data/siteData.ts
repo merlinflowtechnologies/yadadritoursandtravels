@@ -68,6 +68,12 @@ export const hyderabadPickupAreas = [
   "Kukatpally",
   "Miyapur",
   "Dilsukhnagar",
+  "Kompally",
+  "Ghatkesar",
+  "Bhuvanagiri (Bhongir)",
+  "Bibinagar",
+  "Choutuppal",
+  "Alair",
 ] as const;
 
 export function buildWhatsAppEnquiryUrl(message: string): string {

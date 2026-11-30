@@ -6,6 +6,10 @@ import {
   WhyChooseUsSection,
 } from "@/components/TravelSections";
 import { ContactSection } from "@/components/ContactSection";
+import { JsonLd } from "@/components/JsonLd";
+import { servicesList } from "@/data/siteData";
+import { DEFAULT_OG_IMAGE } from "@/lib/seoConfig";
+import { buildCollectionPageJsonLd } from "@/lib/seoSchema";
 
 export const metadata: Metadata = {
   title: "Cab, Airport Pickup & Car Rental Services | Yadagirigutta & Hyderabad",
@@ -24,12 +28,32 @@ export const metadata: Metadata = {
     description:
       "Local cabs, RGIA airport transfers, outstation taxis, one-way & round-trip rentals tailored to your schedule.",
     url: "/services",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cab, Airport Pickup & Car Rental Services | Yadadri Tours & Travels",
+    description:
+      "Local cabs, RGIA airport transfers, and outstation taxi services in Hyderabad and Yadagirigutta.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
+
+const servicesJsonLd = buildCollectionPageJsonLd({
+  pagePath: "/services",
+  pageName: "Cab, Airport & Outstation Taxi Services",
+  description:
+    "24/7 local hourly rentals, RGIA airport pickup & drop, outstation cabs, one-way drops, and chauffeur car rentals.",
+  items: servicesList.map((svc) => ({
+    name: svc.title,
+    path: svc.exploreHref,
+  })),
+});
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={servicesJsonLd} />
       <PageBanner
         eyebrow="ALL-IN-ONE TRAVEL"
         title="Services for Every Journey"

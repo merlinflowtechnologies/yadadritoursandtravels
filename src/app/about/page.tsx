@@ -6,6 +6,9 @@ import {
   WhyChooseUsSection,
 } from "@/components/TravelSections";
 import { ContactSection } from "@/components/ContactSection";
+import { JsonLd } from "@/components/JsonLd";
+import { DEFAULT_OG_IMAGE } from "@/lib/seoConfig";
+import { buildPageJsonLd } from "@/lib/seoSchema";
 
 export const metadata: Metadata = {
   title: "About Yadadri Tours & Travels | Trusted Yadagirigutta & Hyderabad Travel Partner",
@@ -22,12 +25,26 @@ export const metadata: Metadata = {
     description:
       "Every journey begins with trust — clean AC cabs, verified chauffeurs, and spiritual & family tours across Telangana.",
     url: "/about",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Yadadri Tours & Travels",
+    description:
+      "Trusted Yadagirigutta & Hyderabad cab operator with verified chauffeurs and 24/7 dispatch.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
+
+const aboutJsonLd = buildPageJsonLd({
+  pagePath: "/about",
+  pageName: "About Us",
+});
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={aboutJsonLd} />
       <PageBanner
         eyebrow="ABOUT US"
         title="Every Journey Begins With Trust."

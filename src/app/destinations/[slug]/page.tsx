@@ -23,6 +23,8 @@ import {
 } from "@/data/siteData";
 import { ContactSection } from "@/components/ContactSection";
 import { DetailPageSkeleton } from "@/components/DetailPageSkeleton";
+import { JsonLd } from "@/components/JsonLd";
+import { buildDetailPageJsonLd } from "@/lib/seoSchema";
 import {
   DistanceSummaryTable,
   ExploreFaqAccordion,
@@ -44,12 +46,19 @@ export async function generateMetadata({
   const { slug } = await params;
   const dest = popularDestinations.find((item) => item.slug === slug);
   if (!dest) return { title: "Destination Not Found" };
+  const description = `${dest.routeTitle} by ${siteInfo.fullBrand} offering Sedan, Ertiga, Innova, Crysta & Tempo Traveller (${dest.distance}, ${dest.travelTime})${
+    dest.approxOneWay ? ` starting approx from ${dest.approxOneWay}` : ""
+  } with inclusions, clear terms, and safe outstation travel across Hyderabad & all over India.`;
   return {
     title: `${dest.routeTitle} – Approx Fares, Inclusions & FAQs`,
-    description: `${dest.routeTitle} by ${siteInfo.fullBrand} offering Sedan, Ertiga, Innova, Crysta & Tempo Traveller (${dest.distance}, ${dest.travelTime})${
-      dest.approxOneWay ? ` starting approx from ${dest.approxOneWay}` : ""
-    } with inclusions, clear terms, and safe outstation travel.`,
+    description,
     alternates: { canonical: `/destinations/${dest.slug}` },
+    openGraph: {
+      title: `${dest.routeTitle} | ${siteInfo.fullBrand}`,
+      description,
+      url: `/destinations/${dest.slug}`,
+      images: [{ url: dest.image, alt: dest.routeTitle }],
+    },
   };
 }
 
@@ -94,8 +103,23 @@ async function DestinationDetailContent({
     dest.inclusionsOverride ?? getRouteInclusions(dest.routeTitle);
   const routeFaqs = dest.customFaqs ?? getExploringFaqs(dest.name, "route");
 
+  const detailJsonLd = buildDetailPageJsonLd({
+    pagePath: `/destinations/${dest.slug}`,
+    sectionLabel: "Destinations",
+    sectionPath: "/destinations",
+    itemName: dest.routeTitle,
+    serviceType: "Outstation & Pilgrimage Cab Service",
+    description:
+      dest.overviewParagraph ??
+      `${dest.routeTitle} (${dest.distance}, ${dest.travelTime}) across Hyderabad, Yadagirigutta & All-India highways.`,
+    imagePath: dest.image,
+    areaServed: ["Hyderabad", "Yadagirigutta", "Secunderabad", "RGIA Airport", dest.name, ...dest.highlights],
+    faqs: routeFaqs,
+  });
+
   return (
     <>
+      <JsonLd data={detailJsonLd} />
       <section className="bg-gradient-navy pb-12 pt-28 text-navy-foreground sm:pt-32 md:pb-20 md:pt-40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav

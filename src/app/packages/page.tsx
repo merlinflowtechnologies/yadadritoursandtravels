@@ -6,6 +6,10 @@ import {
   TourPackagesGridSection,
 } from "@/components/TravelSections";
 import { ContactSection } from "@/components/ContactSection";
+import { JsonLd } from "@/components/JsonLd";
+import { allTourAndPilgrimagePackages } from "@/data/siteData";
+import { DEFAULT_OG_IMAGE } from "@/lib/seoConfig";
+import { buildCollectionPageJsonLd } from "@/lib/seoSchema";
 
 export const metadata: Metadata = {
   title:
@@ -27,12 +31,32 @@ export const metadata: Metadata = {
     description:
       "Family tours, South & Himalayan spiritual temple yatras including Badrinath, Kedarnath & Amarnath, and customized group itineraries.",
     url: "/packages",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tour Packages & All-India Pilgrimage Circuits | Yadadri Tours & Travels",
+    description:
+      "Customized family, weekend & spiritual temple tour packages from Hyderabad & Yadagirigutta.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
+
+const packagesJsonLd = buildCollectionPageJsonLd({
+  pagePath: "/packages",
+  pageName: "Tour & Pilgrimage Cab Packages",
+  description:
+    "Customizable cab & Tempo Traveller tour packages across Hyderabad, Telangana, South India, and Himalayan dhams.",
+  items: allTourAndPilgrimagePackages.map((pkg) => ({
+    name: pkg.title,
+    path: `/packages/${pkg.slug}`,
+  })),
+});
 
 export default function PackagesPage() {
   return (
     <>
+      <JsonLd data={packagesJsonLd} />
       <PageBanner
         eyebrow="TOUR PACKAGES"
         title="Find Your Perfect Getaway"

@@ -21,6 +21,8 @@ import {
 } from "@/data/siteData";
 import { ContactSection } from "@/components/ContactSection";
 import { DetailPageSkeleton } from "@/components/DetailPageSkeleton";
+import { JsonLd } from "@/components/JsonLd";
+import { buildDetailPageJsonLd } from "@/lib/seoSchema";
 import {
   DistanceSummaryTable,
   ExploreFaqAccordion,
@@ -43,14 +45,21 @@ export async function generateMetadata({
   const pkg = allTourAndPilgrimagePackages.find((item) => item.slug === slug);
   if (!pkg) return { title: "Package Not Found" };
   const displayTitle = pkg.sightseeingTitle ?? `${pkg.title} Tour Package`;
+  const description = `${
+    pkg.overviewParagraph ?? pkg.description
+  } Duration: ${pkg.duration}. Approx starting from ${
+    pkg.approxStartingFrom
+  }.`;
   return {
     title: `${displayTitle} – Approx Fares, Itinerary & FAQs`,
-    description: `${
-      pkg.overviewParagraph ?? pkg.description
-    } Duration: ${pkg.duration}. Approx starting from ${
-      pkg.approxStartingFrom
-    }.`,
+    description,
     alternates: { canonical: `/packages/${pkg.slug}` },
+    openGraph: {
+      title: `${displayTitle} | ${siteInfo.fullBrand}`,
+      description,
+      url: `/packages/${pkg.slug}`,
+      images: [{ url: pkg.image, alt: displayTitle }],
+    },
   };
 }
 
@@ -98,8 +107,21 @@ async function PackageDetailContent({
     .slice(0, 4);
   const packageFaqs = pkg.customFaqs ?? getExploringFaqs(displayTitle, "package");
 
+  const detailJsonLd = buildDetailPageJsonLd({
+    pagePath: `/packages/${pkg.slug}`,
+    sectionLabel: "Tour Packages",
+    sectionPath: "/packages",
+    itemName: displayTitle,
+    serviceType: "Tour & Pilgrimage Cab Package",
+    description: `${pkg.overviewParagraph ?? pkg.description} (${pkg.duration}, ${pkg.distance}).`,
+    imagePath: pkg.image,
+    areaServed: ["Hyderabad", "Yadagirigutta", "Telangana", "India", ...pkg.stops],
+    faqs: packageFaqs,
+  });
+
   return (
     <>
+      <JsonLd data={detailJsonLd} />
       <section className="bg-gradient-navy pb-12 pt-28 text-navy-foreground sm:pt-32 md:pb-20 md:pt-40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav

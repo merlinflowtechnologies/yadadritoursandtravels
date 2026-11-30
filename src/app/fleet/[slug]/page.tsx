@@ -25,6 +25,8 @@ import {
 } from "@/data/siteData";
 import { ContactSection } from "@/components/ContactSection";
 import { DetailPageSkeleton } from "@/components/DetailPageSkeleton";
+import { JsonLd } from "@/components/JsonLd";
+import { buildDetailPageJsonLd } from "@/lib/seoSchema";
 import {
   ExploreFaqAccordion,
   InclusionsExclusionsGrid,
@@ -44,10 +46,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const cab = fleetCategories.find((item) => item.slug === slug);
   if (!cab) return { title: "Vehicle Not Found" };
+  const description = `Book ${cab.title} (${cab.models}) in Hyderabad & Yadagirigutta — approx 8Hr/80Km from ${cab.approxLocal8hr}, outstation ${cab.approxOutstationPerKm}. Clean AC cabs for airport transfers and tours all over India with ${siteInfo.fullBrand}.`;
   return {
-    title: `${cab.title} (${cab.models}) Cab Rental | Yadadri & Hyderabad`,
-    description: `Book ${cab.title} (${cab.models}) — approx 8Hr/80Km from ${cab.approxLocal8hr}, outstation ${cab.approxOutstationPerKm}. Clean AC cabs for airport transfers and tours with ${siteInfo.fullBrand}.`,
+    title: `${cab.title} (${cab.models}) Cab Rental | Hyderabad & Pan-India`,
+    description,
     alternates: { canonical: `/fleet/${cab.slug}` },
+    openGraph: {
+      title: `${cab.title} (${cab.models}) | ${siteInfo.fullBrand}`,
+      description,
+      url: `/fleet/${cab.slug}`,
+      images: [{ url: cab.image, alt: `${cab.title} – ${cab.models}` }],
+    },
   };
 }
 
@@ -84,8 +93,21 @@ async function FleetDetailContent({
   const cabInclusions = getRouteInclusions(`${cab.title} (${cab.models})`);
   const cabFaqs = getExploringFaqs(cab.title, "package");
 
+  const detailJsonLd = buildDetailPageJsonLd({
+    pagePath: `/fleet/${cab.slug}`,
+    sectionLabel: "Our Fleet",
+    sectionPath: "/fleet",
+    itemName: `${cab.title} (${cab.models})`,
+    serviceType: `Chauffeur-Driven ${cab.title} Rental`,
+    description: `${cab.description} Approx 8Hr/80Km from ${cab.approxLocal8hr}, outstation ${cab.approxOutstationPerKm}.`,
+    imagePath: cab.image,
+    areaServed: ["Hyderabad", "Secunderabad", "RGIA Airport", "Yadagirigutta", "Telangana", "India"],
+    faqs: cabFaqs,
+  });
+
   return (
     <>
+      <JsonLd data={detailJsonLd} />
       {/* Hero Banner */}
       <section className="bg-gradient-navy pb-12 pt-28 text-navy-foreground sm:pt-32 md:pb-20 md:pt-40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

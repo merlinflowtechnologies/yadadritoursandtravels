@@ -22,6 +22,8 @@ import {
 } from "@/data/siteData";
 import { ContactSection } from "@/components/ContactSection";
 import { DetailPageSkeleton } from "@/components/DetailPageSkeleton";
+import { JsonLd } from "@/components/JsonLd";
+import { buildDetailPageJsonLd } from "@/lib/seoSchema";
 import {
   ExploreFaqAccordion,
   InclusionsExclusionsGrid,
@@ -41,10 +43,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = servicesList.find((item) => item.slug === slug);
   if (!service) return { title: "Service Not Found" };
+  const description = `${service.description} Approximate tariffs starting from ${service.approxStartingFrom}. Confirm your quote 24/7 across Hyderabad, Yadagirigutta & All-India highways with ${siteInfo.fullBrand}.`;
   return {
-    title: `${service.title} – Approx Fares & Details`,
-    description: `${service.description} Approximate tariffs starting from ${service.approxStartingFrom}. Confirm your quote 24/7 with ${siteInfo.fullBrand}.`,
+    title: `${service.title} in Hyderabad & Yadagirigutta – Approx Fares & Details`,
+    description,
     alternates: { canonical: `/services/${service.slug}` },
+    openGraph: {
+      title: `${service.title} | ${siteInfo.fullBrand}`,
+      description,
+      url: `/services/${service.slug}`,
+      images: [{ url: service.image, alt: service.alt }],
+    },
   };
 }
 
@@ -81,8 +90,21 @@ async function ServiceDetailContent({
   const serviceInclusions = getRouteInclusions(service.title);
   const serviceFaqs = getExploringFaqs(service.title, "route");
 
+  const detailJsonLd = buildDetailPageJsonLd({
+    pagePath: `/services/${service.slug}`,
+    sectionLabel: "Services",
+    sectionPath: "/services",
+    itemName: `${service.title} – Hyderabad & Pan-India`,
+    serviceType: service.title,
+    description: `${service.description} (${service.billingModel}, starting approx ${service.approxStartingFrom}).`,
+    imagePath: service.image,
+    areaServed: ["Hyderabad", "Secunderabad", "RGIA Airport", "Uppal", "LB Nagar", "Yadagirigutta", "Telangana", "India"],
+    faqs: serviceFaqs,
+  });
+
   return (
     <>
+      <JsonLd data={detailJsonLd} />
       <section className="bg-gradient-navy pb-12 pt-28 text-navy-foreground sm:pt-32 md:pb-20 md:pt-40">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav

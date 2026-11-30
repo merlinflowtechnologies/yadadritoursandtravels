@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { PageBanner } from "@/components/PageBanner";
 import { PopularDestinationsSection } from "@/components/TravelSections";
 import { ContactSection } from "@/components/ContactSection";
+import { JsonLd } from "@/components/JsonLd";
+import { popularDestinations } from "@/data/siteData";
+import { DEFAULT_OG_IMAGE } from "@/lib/seoConfig";
+import { buildCollectionPageJsonLd } from "@/lib/seoSchema";
 
 export const metadata: Metadata = {
   title:
@@ -26,12 +30,32 @@ export const metadata: Metadata = {
     description:
       "Sacred shrines, Char Dhams, Jyotirlingas, and outstation cab routes all over India with clean AC Sedans, Innova Crystas & Tempo Travellers.",
     url: "/destinations",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "All-India Pilgrimage & Holiday Cab Destinations | Yadadri Tours & Travels",
+    description:
+      "Sacred shrines, Char Dhams, Jyotirlingas, and outstation cab routes all over India from Hyderabad & Yadagirigutta.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
+
+const destinationsJsonLd = buildCollectionPageJsonLd({
+  pagePath: "/destinations",
+  pageName: "All-India Cab & Pilgrimage Destinations",
+  description:
+    "28+ temple, outstation, and holiday cab corridors from Hyderabad & Yadagirigutta across India.",
+  items: popularDestinations.map((dest) => ({
+    name: dest.routeTitle,
+    path: `/destinations/${dest.slug}`,
+  })),
+});
 
 export default function DestinationsPage() {
   return (
     <>
+      <JsonLd data={destinationsJsonLd} />
       <PageBanner
         eyebrow="ALL-INDIA PILGRIMAGE & CORRIDORS"
         title="Where Will You Go Next?"

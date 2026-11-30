@@ -16,6 +16,14 @@ import { ContactSection } from "@/components/ContactSection";
 import { JsonLd } from "@/components/JsonLd";
 import { faqQuestions } from "@/data/siteData";
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Yadadri Tours & Travels",
+  url: "https://yadadritoursandtravels.com",
+  areaServed: ["Hyderabad", "Yadagirigutta", "Telangana", "India"],
+};
+
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -32,6 +40,7 @@ const faqJsonLd = {
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={websiteJsonLd} />
       <JsonLd data={faqJsonLd} />
       <HeroBookingSection />
       <ServicesSection />

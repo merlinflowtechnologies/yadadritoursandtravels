@@ -4,6 +4,8 @@ import { ContactSection } from "@/components/ContactSection";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { faqQuestions } from "@/data/siteData";
+import { DEFAULT_OG_IMAGE } from "@/lib/seoConfig";
+import { buildPageJsonLd } from "@/lib/seoSchema";
 
 export const metadata: Metadata = {
   title: "Contact & 24/7 Cab Booking Desk | Yadadri Tours & Travels",
@@ -20,26 +22,27 @@ export const metadata: Metadata = {
     description:
       "Reach our 24/7 booking desk via phone, WhatsApp, email, or our direct enquiry form.",
     url: "/contact",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact & 24/7 Cab Booking Desk | Yadadri Tours & Travels",
+    description:
+      "Call or WhatsApp +91 63013 48083 24/7 for Hyderabad, RGIA Airport & Yadagirigutta cabs.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqQuestions.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.answer,
-    },
-  })),
-};
+const contactJsonLd = buildPageJsonLd({
+  pagePath: "/contact",
+  pageName: "Contact",
+  faqs: faqQuestions,
+});
 
 export default function ContactPage() {
   return (
     <>
-      <JsonLd data={faqJsonLd} />
+      <JsonLd data={contactJsonLd} />
       <PageBanner
         eyebrow="CONTACT"
         title="Let's Plan Your Trip"

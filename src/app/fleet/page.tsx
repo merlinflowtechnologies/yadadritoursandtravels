@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { PageBanner } from "@/components/PageBanner";
 import { FleetCarousel } from "@/components/FleetCarousel";
 import { ContactSection } from "@/components/ContactSection";
+import { JsonLd } from "@/components/JsonLd";
+import { fleetCategories } from "@/data/siteData";
+import { DEFAULT_OG_IMAGE } from "@/lib/seoConfig";
+import { buildCollectionPageJsonLd } from "@/lib/seoSchema";
 
 export const metadata: Metadata = {
   title: "Our AC Fleet – Sedans, Innova SUVs, Tempo Travellers & Mini Buses",
@@ -20,12 +24,32 @@ export const metadata: Metadata = {
     description:
       "Hatchbacks, Sedans, SUVs, MUVs, Premium & Luxury Cars, Tempo Travellers, Mini Buses, and Coaches.",
     url: "/fleet",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Our AC Fleet – Sedans, Innova SUVs & Tempo Travellers | Yadadri Tours & Travels",
+    description:
+      "Compare 9 vehicle categories across Hyderabad local & outstation rates.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
+
+const fleetJsonLd = buildCollectionPageJsonLd({
+  pagePath: "/fleet",
+  pageName: "Our AC Vehicle Fleet",
+  description:
+    "AC Hatchbacks, Sedans, Innova Crystas, Ertiga MUVs, Luxury Cars, Tempo Travellers, Mini Buses, and Coaches.",
+  items: fleetCategories.map((cab) => ({
+    name: `${cab.title} (${cab.models})`,
+    path: `/fleet/${cab.slug}`,
+  })),
+});
 
 export default function FleetPage() {
   return (
     <>
+      <JsonLd data={fleetJsonLd} />
       <PageBanner
         eyebrow="OUR VEHICLE FLEET"
         title="Choose Your Ride"

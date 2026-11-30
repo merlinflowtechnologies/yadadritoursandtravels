@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
-import { mockReviews, siteInfo } from "@/data/siteData";
+import { hyderabadPickupAreas, mockReviews, siteInfo } from "@/data/siteData";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FloatingContactButtons } from "@/components/FloatingContactButtons";
 import { RoadScrollProgress } from "@/components/RoadScrollProgress";
 import { JsonLd } from "@/components/JsonLd";
+import { DEFAULT_OG_IMAGE, seoConfig } from "@/lib/seoConfig";
 
 const cormorant = localFont({
   src: [
@@ -66,30 +68,33 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://yadadritoursandtravels.com"),
   title: {
-    default: `${siteInfo.fullBrand} – Yadagirigutta Cabs, Pilgrimage Packages & Hyderabad Airport Taxi`,
+    default: `${siteInfo.fullBrand} – Cab Service in Hyderabad, Yadagirigutta, RGIA Airport & All-India Taxi`,
     template: `%s | ${siteInfo.fullBrand}`,
   },
   description:
-    "Book Yadadri Tours & Travels for Yadagirigutta Sri Lakshmi Narasimha Swamy darshan cabs, RGIA Hyderabad airport pickup & drop, Innova Crysta & Tempo Traveller rentals, South India outstation routes, and Srisailam, Tirupati, Shirdi, Badrinath, Kedarnath & Amarnath yatra packages.",
+    "24/7 cab service in Hyderabad, Secunderabad, Uppal, LB Nagar, RGIA Shamshabad Airport, Yadagirigutta & nearby towns. Clean AC Sedans, Innova Crysta & Tempo Travellers for local, airport, outstation & All-India pilgrimage tours.",
   keywords: [
+    "cab service in Hyderabad",
+    "taxi service in Hyderabad",
+    "cabs near me Hyderabad",
+    "Hyderabad to Yadagirigutta cab",
+    "RGIA airport taxi Hyderabad",
+    "outstation cabs from Hyderabad",
+    "all India cab service from Hyderabad",
+    "Uppal LB Nagar Secunderabad cab booking",
     "Yadadri Tours and Travels",
-    "Yadagirigutta cab booking",
-    "Hyderabad to Yadadri taxi",
-    "RGIA airport to Yadadri cab",
-    "Yadadri temple tour package",
-    "Srisailam cab package from Hyderabad",
-    "Tirupati tour package from Hyderabad",
-    "Hyderabad to Vijayawada Vizag Warangal cab",
-    "Badrinath Kedarnath Amarnath Yatra package Hyderabad",
-    "Swarnagiri temple cab",
-    "Surendrapuri tour cab",
-    "Tempo Traveller rental Yadagirigutta",
     "Innova Crysta rental Hyderabad",
-    "Telangana pilgrimage tour operator",
+    "Tempo Traveller hire Hyderabad",
+    "Hyderabad to Vijayawada Vizag Warangal cab",
+    "Hyderabad to Srisailam Tirupati Shirdi cab",
+    "Badrinath Kedarnath Varanasi Puri cab Hyderabad",
   ],
   alternates: {
     canonical: "/",
   },
+  ...(seoConfig.googleSiteVerification
+    ? { verification: { google: seoConfig.googleSiteVerification } }
+    : {}),
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -98,14 +103,7 @@ export const metadata: Metadata = {
     title: `${siteInfo.fullBrand} – ${siteInfo.tagline}`,
     description:
       "Local & outstation cabs, RGIA airport transfers, Innova Crystas, Tempo Travellers, and sacred pilgrimage tours from Yadadri and Hyderabad.",
-    images: [
-      {
-        url: "/images/place-yadadri.jpg",
-        width: 1000,
-        height: 750,
-        alt: "Sri Lakshmi Narasimha Swamy Temple at Yadagirigutta – Yadadri Tours & Travels",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
@@ -130,22 +128,39 @@ export const metadata: Metadata = {
 const travelAgencyJsonLd = {
   "@context": "https://schema.org",
   "@type": ["TravelAgency", "LocalBusiness"],
+  additionalType: "https://schema.org/TaxiService",
   name: siteInfo.fullBrand,
   description:
-    "24/7 local & outstation cab services, RGIA Hyderabad airport pickups & drops, Tempo Travellers, 28+ Pan-India corridors, and Yadagirigutta, Srisailam, Tirupati, Shirdi, Varanasi, Puri, Rameswaram, Badrinath, Kedarnath & Amarnath pilgrimage tour packages.",
+    "24/7 cab service in Hyderabad, Secunderabad, Uppal, LB Nagar, RGIA Shamshabad Airport, Yadagirigutta & nearby Telangana hubs. Local hourly rentals, Innova Crystas, Tempo Travellers, 28+ outstation corridors, and All-India pilgrimage yatras.",
   url: "https://yadadritoursandtravels.com",
+  logo: "https://yadadritoursandtravels.com/images/logo.png",
+  image: "https://yadadritoursandtravels.com/images/place-yadadri.jpg",
   telephone: "+91-63013-48083",
   email: siteInfo.email,
   priceRange: "₹₹",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Temple Hill Road, Yadagirigutta",
+    addressLocality: "Yadagirigutta",
+    addressRegion: "Telangana",
+    postalCode: "508115",
+    addressCountry: "IN",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+91-63013-48083",
+    contactType: "reservations",
+    areaServed: "IN",
+    availableLanguage: ["English", "Telugu", "Hindi"],
+  },
   areaServed: [
-    { "@type": "City", name: "Yadagirigutta" },
+    ...hyderabadPickupAreas.map((area) => ({
+      "@type": "Place",
+      name: area,
+    })),
     { "@type": "City", name: "Hyderabad" },
     { "@type": "State", name: "Telangana" },
     { "@type": "State", name: "Andhra Pradesh" },
-    { "@type": "State", name: "Karnataka" },
-    { "@type": "State", name: "Maharashtra" },
-    { "@type": "State", name: "Tamil Nadu" },
-    { "@type": "State", name: "Uttarakhand" },
     { "@type": "Country", name: "India" },
   ],
   openingHoursSpecification: {
@@ -167,6 +182,7 @@ const travelAgencyJsonLd = {
     ratingValue: "5.0",
     reviewCount: mockReviews.length,
   },
+  ...(seoConfig.sameAsUrls.length > 0 ? { sameAs: seoConfig.sameAsUrls } : {}),
 };
 
 export default function RootLayout({
@@ -181,6 +197,17 @@ export default function RootLayout({
       className={`${cormorant.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-primary/25 selection:text-navy">
+        {seoConfig.gaMeasurementId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${seoConfig.gaMeasurementId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(seoConfig.gaMeasurementId)});`}
+            </Script>
+          </>
+        )}
         <RoadScrollProgress />
         <JsonLd data={travelAgencyJsonLd} />
         <SiteHeader />
