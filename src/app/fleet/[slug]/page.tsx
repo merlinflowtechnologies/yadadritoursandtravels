@@ -188,6 +188,24 @@ async function FleetDetailContent({
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
               </div>
+              {cab.galleryImages && cab.galleryImages.length > 1 && (
+                <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
+                  {cab.galleryImages.map((photo) => (
+                    <div
+                      key={photo.src}
+                      className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/20 bg-navy/40"
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        className="object-cover"
+                        sizes="110px"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

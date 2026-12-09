@@ -473,6 +473,12 @@ export interface RentalSlabOption {
   approxFare: string;
 }
 
+export interface FleetPhoto {
+  src: string;
+  alt: string;
+  label: string;
+}
+
 export interface FleetCategory {
   slug: string;
   title: string;
@@ -482,6 +488,7 @@ export interface FleetCategory {
   luggage: string;
   acNote: string;
   image: string;
+  galleryImages?: FleetPhoto[];
   approxLocal8hr: string;      // e.g. "~₹2,100"
   approxOutstationPerKm: string; // e.g. "~₹11/km"
   availabilityNote: string;
@@ -493,13 +500,41 @@ export interface FleetCategory {
 export const fleetCategories: FleetCategory[] = [
   {
     slug: "hatchbacks",
-    title: "Hatchbacks",
-    models: "Swift / WagonR / Celerio",
-    description: "Compact, agile, and economical AC cabs for city errands and solo rides.",
-    seats: "Up to 4",
-    luggage: "1–2 bags",
-    acNote: "Full AC • Compact Boot",
-    image: "/images/fleet-hatchback.jpg",
+    title: "Hatchbacks & Compact SUVs",
+    models: "Vitara Brezza / Swift / WagonR",
+    description:
+      "Agile pearl-white Vitara Brezza compact SUV & city hatchbacks with quilted cabin seats and crisp AC.",
+    seats: "Up to 4–5",
+    luggage: "2–3 bags",
+    acNote: "Full AC • Climate Control",
+    image: "/images/fleet-brezza-front.jpg",
+    galleryImages: [
+      {
+        src: "/images/fleet-brezza-front.jpg",
+        alt: "Maruti Suzuki Vitara Brezza white front exterior view with projector headlamps",
+        label: "Front View",
+      },
+      {
+        src: "/images/fleet-brezza-threequarter.jpg",
+        alt: "Maruti Suzuki Vitara Brezza pearl white 3/4 exterior angle with alloy wheels",
+        label: "3/4 View",
+      },
+      {
+        src: "/images/fleet-brezza-side.jpg",
+        alt: "Maruti Suzuki Vitara Brezza side profile with dual-tone alloys and side step",
+        label: "Side Profile",
+      },
+      {
+        src: "/images/fleet-brezza-rear.jpg",
+        alt: "Maruti Suzuki Vitara Brezza rear exterior view",
+        label: "Rear View",
+      },
+      {
+        src: "/images/fleet-brezza-interior.jpg",
+        alt: "Maruti Suzuki Vitara Brezza cockpit dashboard, push-start button, and black quilted leatherette seats",
+        label: "Cockpit & Seats",
+      },
+    ],
     approxLocal8hr: "~₹2,100",
     approxOutstationPerKm: "~₹11/km",
     availabilityNote: "Approx rates shown • Exact quote confirmed on booking",
@@ -570,11 +605,43 @@ export const fleetCategories: FleetCategory[] = [
     slug: "suvs-innova-crysta",
     title: "SUVs (Innova Crysta)",
     models: "Toyota Innova / Innova Crysta",
-    description: "Plush highway king with captain seats, rear AC vents, and unmatched ride comfort.",
+    description: "Plush highway king with black leatherette cabin, rear AC vents, and smooth Deccan ride refinement.",
     seats: "6–7",
     luggage: "4–5 bags",
     acNote: "Dual-Zone Chilled AC • Captain Seats",
-    image: "/images/fleet-innova.jpg",
+    image: "/images/fleet-crysta-front.jpg",
+    galleryImages: [
+      {
+        src: "/images/fleet-crysta-front.jpg",
+        alt: "Toyota Innova Crysta silver front exterior view",
+        label: "Front View",
+      },
+      {
+        src: "/images/fleet-crysta-temple.jpg",
+        alt: "Toyota Innova Crysta adorned with garland at South Indian temple mandapam",
+        label: "Temple Arrival",
+      },
+      {
+        src: "/images/fleet-crysta-cabin.jpg",
+        alt: "Toyota Innova Crysta clean black leatherette passenger cabin and roof AC vents",
+        label: "Passenger Cabin",
+      },
+      {
+        src: "/images/fleet-crysta-dashboard.jpg",
+        alt: "Toyota Innova Crysta driver cockpit, quilted steering wheel, and dashboard",
+        label: "Dashboard",
+      },
+      {
+        src: "/images/fleet-crysta-sunset.jpg",
+        alt: "Toyota Innova Crysta golden hour highway front view",
+        label: "Golden Hour",
+      },
+      {
+        src: "/images/fleet-crysta-rear.jpg",
+        alt: "Toyota Innova Crysta rear quarter profile with Crysta badging and alloy wheels",
+        label: "Rear Quarter",
+      },
+    ],
     approxLocal8hr: "~₹4,500",
     approxOutstationPerKm: "~₹19/km",
     availabilityNote: "Approx rates shown • Exact quote confirmed on booking",
@@ -643,13 +710,46 @@ export const fleetCategories: FleetCategory[] = [
   },
   {
     slug: "tempo-travellers",
-    title: "Tempo Travellers",
-    models: "12 / 14 / 17 Seater Force Traveller",
-    description: "Spacious pushback-seat group vans for extended family pilgrimages and tours.",
+    title: "Tempo Travellers & Urbania",
+    models: "12–17 Seater Traveller / Force Urbania",
+    description:
+      "Wide-body Force Urbania & 12–17 seater AC Tempo Travellers with quilted reclining seats, roof vents, and curtains.",
     seats: "12–17",
     luggage: "Roof Carrier + Rear Bay",
     acNote: "Full Individual AC Vents",
-    image: "/images/fleet-tempo.jpg",
+    image: "/images/fleet-tempo-12seater.jpg",
+    galleryImages: [
+      {
+        src: "/images/fleet-tempo-12seater.jpg",
+        alt: "12-Seater AC Tempo Traveller group tour van with roof AC and luggage carrier",
+        label: "12-Seater Tempo",
+      },
+      {
+        src: "/images/fleet-urbania-front.jpg",
+        alt: "Force Motors Urbania metallic grey luxury van front exterior view",
+        label: "Urbania Front",
+      },
+      {
+        src: "/images/fleet-urbania-rear.jpg",
+        alt: "Force Motors Urbania rear and side view with Yadadri Tours & Travels branding",
+        label: "Side & Rear",
+      },
+      {
+        src: "/images/fleet-urbania-entry.jpg",
+        alt: "Force Motors Urbania wide sliding passenger entry door and retractable footboard step",
+        label: "Entry Step",
+      },
+      {
+        src: "/images/fleet-urbania-interior-front.jpg",
+        alt: "Force Motors Urbania spacious aisle, overhead parcel racks, AC vents, and curtains",
+        label: "Full Cabin",
+      },
+      {
+        src: "/images/fleet-urbania-interior-seats.jpg",
+        alt: "Force Motors Urbania quilted leatherette individual reclining seats and pleated curtains",
+        label: "Reclining Seats",
+      },
+    ],
     approxLocal8hr: "~₹5,500",
     approxOutstationPerKm: "~₹24/km",
     availabilityNote: "Approx rates shown • Exact quote confirmed on booking",
@@ -2865,17 +2965,135 @@ export const galleryFilters = [
 
 export type GalleryCategory = (typeof galleryFilters)[number];
 
-export const galleryTiles: Array<{
+export interface GalleryAlbumPhoto {
+  image: string;
+  caption: string;
+  label: string;
+}
+
+export interface GalleryTileItem {
   id: string;
+  title?: string;
   category: Exclude<GalleryCategory, "All">;
   image: string;
   caption: string;
-}> = [
+  album?: GalleryAlbumPhoto[];
+}
+
+export const galleryTiles: GalleryTileItem[] = [
   {
-    id: "g1",
+    id: "album-innova-crysta",
+    title: "Toyota Innova Crysta",
     category: "Our Vehicles",
-    image: "/images/fleet-luxury.jpg",
-    caption: "Executive luxury sedans & sanitized SUVs for special journeys",
+    image: "/images/fleet-crysta-front.jpg",
+    caption: "Toyota Innova Crysta — 6-photo exterior & interior album",
+    album: [
+      {
+        image: "/images/fleet-crysta-front.jpg",
+        label: "Front View",
+        caption: "Toyota Innova Crysta — silver exterior front stance",
+      },
+      {
+        image: "/images/fleet-crysta-temple.jpg",
+        label: "Temple Arrival",
+        caption: "Toyota Innova Crysta — ready with puja garland at temple mandapam",
+      },
+      {
+        image: "/images/fleet-crysta-cabin.jpg",
+        label: "Passenger Cabin",
+        caption: "Toyota Innova Crysta — black leatherette 3-row seating & roof AC vents",
+      },
+      {
+        image: "/images/fleet-crysta-dashboard.jpg",
+        label: "Dashboard",
+        caption: "Toyota Innova Crysta — clean driver cockpit, AC controls & leather wheel",
+      },
+      {
+        image: "/images/fleet-crysta-sunset.jpg",
+        label: "Golden Hour",
+        caption: "Toyota Innova Crysta — silver MPV at golden sunset on highway duty",
+      },
+      {
+        image: "/images/fleet-crysta-rear.jpg",
+        label: "Rear Quarter",
+        caption: "Toyota Innova Crysta — rear profile with Crysta badging & alloy wheels",
+      },
+    ],
+  },
+  {
+    id: "album-urbania",
+    title: "Force Motors Urbania",
+    category: "Our Vehicles",
+    image: "/images/fleet-urbania-front.jpg",
+    caption: "Force Motors Urbania — 5-photo exterior & cabin album",
+    album: [
+      {
+        image: "/images/fleet-urbania-front.jpg",
+        label: "Front Exterior",
+        caption: "Force Motors Urbania — metallic grey flagship luxury van (front view)",
+      },
+      {
+        image: "/images/fleet-urbania-rear.jpg",
+        label: "Side & Rear",
+        caption: "Force Motors Urbania — Yadadri Tours & Travels exterior & side profile",
+      },
+      {
+        image: "/images/fleet-urbania-entry.jpg",
+        label: "Entry Step",
+        caption: "Force Motors Urbania — wide sliding door with retractable footboard step",
+      },
+      {
+        image: "/images/fleet-urbania-interior-front.jpg",
+        label: "Full Cabin",
+        caption: "Force Motors Urbania — spacious cabin, overhead racks, curtains & roof AC",
+      },
+      {
+        image: "/images/fleet-urbania-interior-seats.jpg",
+        label: "Plush Seats",
+        caption: "Force Motors Urbania — quilted reclining seats for group comfort",
+      },
+    ],
+  },
+  {
+    id: "album-vitara-brezza",
+    title: "Maruti Suzuki Vitara Brezza",
+    category: "Our Vehicles",
+    image: "/images/fleet-brezza-front.jpg",
+    caption: "Maruti Suzuki Vitara Brezza — 5-photo exterior & cabin album",
+    album: [
+      {
+        image: "/images/fleet-brezza-front.jpg",
+        label: "Front View",
+        caption: "Maruti Suzuki Vitara Brezza — front grille & projector headlamps",
+      },
+      {
+        image: "/images/fleet-brezza-threequarter.jpg",
+        label: "3/4 View",
+        caption: "Maruti Suzuki Vitara Brezza — clean pearl white exterior 3/4 view",
+      },
+      {
+        image: "/images/fleet-brezza-side.jpg",
+        label: "Side Profile",
+        caption: "Maruti Suzuki Vitara Brezza — full side profile with dual-tone alloy wheels",
+      },
+      {
+        image: "/images/fleet-brezza-rear.jpg",
+        label: "Rear View",
+        caption: "Maruti Suzuki Vitara Brezza — rear tailgate & bumper styling",
+      },
+      {
+        image: "/images/fleet-brezza-interior.jpg",
+        label: "Cockpit & Seats",
+        caption: "Maruti Suzuki Vitara Brezza — black quilted leatherette seats & steering cockpit",
+      },
+    ],
+  },
+  {
+    id: "g6",
+    title: "12-Seater Tempo Traveller",
+    category: "Group Tours",
+    image: "/images/fleet-tempo-12seater.jpg",
+    caption: "12-Seater AC Tempo Traveller for group yatras and outstation tours",
   },
   {
     id: "g2",
@@ -2900,12 +3118,6 @@ export const galleryTiles: Array<{
     category: "Holiday Destinations",
     image: "/images/place-vizag.jpg",
     caption: "Kailasagiri, Rushikonda & South Indian holiday getaways",
-  },
-  {
-    id: "g6",
-    category: "Group Tours",
-    image: "/images/fleet-tempo.jpg",
-    caption: "Spacious Tempo Travellers and coaches for group yatras",
   },
   {
     id: "g7",
