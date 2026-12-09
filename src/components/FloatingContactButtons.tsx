@@ -2,6 +2,7 @@
 
 import { MessageCircle, Phone } from "lucide-react";
 import { defaultWhatsAppUrl, siteInfo } from "@/data/siteData";
+import { ChatbotWidget } from "./ChatbotWidget";
 
 export function FloatingContactButtons() {
   return (
@@ -12,6 +13,7 @@ export function FloatingContactButtons() {
         right: "max(0.875rem, env(safe-area-inset-right, 0px))",
       }}
     >
+      <ChatbotWidget />
       <a
         href={defaultWhatsAppUrl}
         target="_blank"
