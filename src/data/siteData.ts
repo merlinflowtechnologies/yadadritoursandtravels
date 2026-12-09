@@ -3,11 +3,11 @@ export const siteInfo = {
   brandBottom: "TOURS & TRAVELS",
   fullBrand: "Yadadri Tours & Travels",
   tagline: "Your Journey, Our Responsibility",
-  phoneDisplay: "+91 00000 00000",
-  phoneHref: "tel:+910000000000",
-  whatsappDigits: "910000000000",
+  phoneDisplay: "+91 63013 48083",
+  phoneHref: "tel:+916301348083",
+  whatsappDigits: "916301348083",
   email: "info@example.com",
-  officeAddress: "Office address to be confirmed",
+  officeAddress: "New Shanthi Nagar, Plot No. 11, Uppal, Hyderabad",
   footerTagline:
     "Local rides, outstation trips, tour packages and pilgrimage journeys — travel planned with care.",
 } as const;
@@ -50,63 +50,92 @@ export const tripTypes = [
 
 export const vehiclePreferences = [
   "Any vehicle",
-  "Hatchbacks",
-  "Sedans",
-  "SUVs",
-  "MUVs",
-  "Premium Cars",
-  "Luxury Cars",
-  "Tempo Travellers",
-  "Mini Buses",
-  "Large Group Vehicles",
+  "Force Motors Urbania",
+  "Toyota Innova Crysta",
+  "Maruti Suzuki Vitara Brezza",
+  "12-Seater Tempo Traveller",
+  "Maruti Suzuki Swift (Hatchback)",
+  "Maruti Suzuki Dzire (Sedan)",
+  "Maruti Suzuki Ertiga (MUV)",
+  "AC Tourist Mini Bus",
+  "Luxury Touring Coach Bus",
 ] as const;
 
 export interface ServiceItem {
+  slug: string;
   title: string;
   description: string;
   image: string;
   alt: string;
+  imageClass?: string;
 }
 
 export const servicesList: ServiceItem[] = [
   {
+    slug: "airport-transfer",
+    title: "Airport Transfer",
+    description: "Timely pickups and drops between RGIA Airport, Hyderabad & Yadadri.",
+    image: "/images/fleet-crysta-sunset.jpg",
+    alt: "Toyota Innova Crysta front view on highway duty for RGIA airport transfers",
+    imageClass: "object-[50%_62%]",
+  },
+  {
+    slug: "outstation-trips",
+    title: "Outstation Trips",
+    description: "Travel comfortably to other cities and districts across South India.",
+    image: "/images/fleet-crysta-front.jpg",
+    alt: "Toyota Innova Crysta front view ready for outstation highway travel",
+  },
+  {
+    slug: "pilgrimage-tours",
+    title: "Pilgrimage Tours",
+    description: "Calm, respectful temple journeys to Yadadri, Srisailam, Tirupati & Shirdi.",
+    image: "/images/place-yadadri.jpg",
+    alt: "Sri Lakshmi Narasimha Swamy Temple at Yadagirigutta",
+  },
+  {
+    slug: "tour-packages",
+    title: "Tour Packages",
+    description: "Tailored family tours, city sightseeing, and weekend holiday transport.",
+    image: "/images/fleet-urbania-front.jpg",
+    alt: "Force Motors Urbania luxury tourist van front view for group & family tour packages",
+  },
+  {
+    slug: "hourly-rentals",
+    title: "Hourly Rentals",
+    description: "Rent a dedicated chauffeur-driven vehicle for city errands and meetings.",
+    image: "/images/fleet-brezza-threequarter.jpg",
+    alt: "Maruti Suzuki Vitara Brezza exterior view ready for hourly city rentals",
+  },
+  {
+    slug: "round-trips",
+    title: "Round Trips",
+    description: "Go and return with the same dedicated vehicle and driver.",
+    image: "/images/fleet-crysta-temple.jpg",
+    alt: "Toyota Innova Crysta outside a South Indian temple ready for round-trip family travel",
+    imageClass: "object-[50%_65%]",
+  },
+  {
+    slug: "multi-day-trips",
+    title: "Multi-Day Trips",
+    description: "Multi-destination road trips and extended group yatras over 2+ days.",
+    image: "/images/fleet-tempo-12seater.jpg",
+    alt: "12-Seater white and blue Tempo Traveller ready for group and multi-day trips",
+  },
+  {
+    slug: "local-cab-services",
     title: "Local Cab Services",
-    description:
-      "Comfortable rides around the city for errands, visits and daily travel.",
-    image: "/images/fleet-hatchback.jpg",
-    alt: "Compact white hatchback parked along a city avenue for local cab rides",
-  },
-  {
-    title: "Airport Pickup and Drop",
-    description: "Timely transfers to and from the airport.",
-    image: "/images/fleet-sedan.jpg",
-    alt: "Clean white sedan waiting outside airport terminal arrivals",
-  },
-  {
-    title: "Outstation Cab Services",
-    description: "Travel to other cities in comfort.",
-    image: "/images/fleet-innova.jpg",
-    alt: "Innova SUV on an outstation highway overlooking Deccan hills",
-  },
-  {
-    title: "One-Way Taxi Services",
-    description: "Pay for the distance you travel, one direction.",
-    image: "/images/fleet-muv.jpg",
-    alt: "Spacious silver MPV on an open highway for one-way intercity drops",
-  },
-  {
-    title: "Round-Trip Taxi Services",
-    description: "Go and return with the same vehicle and driver.",
-    image: "/images/fleet-premium.jpg",
-    alt: "Executive sedan ready for comfortable family round-trip journeys",
-  },
-  {
-    title: "Car Rentals",
-    description: "Rent a vehicle with a driver for your plans.",
-    image: "/images/fleet-luxury.jpg",
-    alt: "Chauffeur-driven luxury sedan parked at a heritage hotel portico",
+    description: "Comfortable city rides for errands, visits, and daily local travel.",
+    image: "/images/fleet-brezza-front.jpg",
+    alt: "Maruti Suzuki Vitara Brezza front view ready for city rides",
   },
 ];
+
+export interface FleetPhoto {
+  src: string;
+  alt: string;
+  label: string;
+}
 
 export interface FleetCategory {
   title: string;
@@ -114,80 +143,181 @@ export interface FleetCategory {
   seats: string;
   luggage: string;
   acNote: string;
+  bestSuitedTrips: string[];
   image: string;
+  galleryImages?: FleetPhoto[];
 }
 
 export const fleetCategories: FleetCategory[] = [
   {
-    title: "Hatchbacks",
-    description: "Compact and economical for city rides.",
-    seats: "Up to 4",
+    title: "Force Motors Urbania",
+    description:
+      "Premium wide-body luxury van with quilted reclining seats, individual AC vents, pleated curtains, and wide sliding entry.",
+    seats: "Luxury group seating (capacity on enquiry)",
+    luggage: "Overhead racks & rear luggage space",
+    acNote: "Overhead cabin AC with individual vents",
+    bestSuitedTrips: ["Group Tours", "Pilgrimage Tours", "Multi-Day Trips"],
+    image: "/images/fleet-urbania-front.jpg",
+    galleryImages: [
+      {
+        src: "/images/fleet-urbania-front.jpg",
+        alt: "Force Motors Urbania metallic grey luxury van front exterior view",
+        label: "Front Exterior",
+      },
+      {
+        src: "/images/fleet-urbania-rear.jpg",
+        alt: "Force Motors Urbania rear and side view with Yadadri Tours & Travels branding",
+        label: "Side & Rear",
+      },
+      {
+        src: "/images/fleet-urbania-entry.jpg",
+        alt: "Force Motors Urbania wide sliding passenger entry door and retractable footboard step",
+        label: "Sliding Door Step",
+      },
+      {
+        src: "/images/fleet-urbania-interior-front.jpg",
+        alt: "Force Motors Urbania spacious aisle, overhead parcel racks, AC vents, and curtains",
+        label: "Cabin View",
+      },
+      {
+        src: "/images/fleet-urbania-interior-seats.jpg",
+        alt: "Force Motors Urbania quilted leatherette individual reclining seats and pleated curtains",
+        label: "Reclining Seats",
+      },
+    ],
+  },
+  {
+    title: "Toyota Innova Crysta",
+    description:
+      "Executive silver 3-row family MPV with black leatherette seats, rear AC vents, and smooth highway refinement.",
+    seats: "7–8 passengers",
+    luggage: "3–4 suitcases",
+    acNote: "Dual-zone AC with roof rear vents",
+    bestSuitedTrips: ["Pilgrimage Tours", "Family Tours", "Airport Transfer", "Outstation"],
+    image: "/images/fleet-crysta-front.jpg",
+    galleryImages: [
+      {
+        src: "/images/fleet-crysta-front.jpg",
+        alt: "Toyota Innova Crysta silver front exterior view",
+        label: "Front View",
+      },
+      {
+        src: "/images/fleet-crysta-temple.jpg",
+        alt: "Toyota Innova Crysta adorned with garland at South Indian temple mandapam",
+        label: "Temple Arrival",
+      },
+      {
+        src: "/images/fleet-crysta-cabin.jpg",
+        alt: "Toyota Innova Crysta clean black leatherette passenger cabin and roof AC vents",
+        label: "Passenger Cabin",
+      },
+      {
+        src: "/images/fleet-crysta-dashboard.jpg",
+        alt: "Toyota Innova Crysta driver cockpit, quilted steering wheel, and dashboard",
+        label: "Dashboard",
+      },
+      {
+        src: "/images/fleet-crysta-sunset.jpg",
+        alt: "Toyota Innova Crysta golden hour highway front view",
+        label: "Golden Hour",
+      },
+      {
+        src: "/images/fleet-crysta-rear.jpg",
+        alt: "Toyota Innova Crysta rear quarter profile with Crysta badging and alloy wheels",
+        label: "Rear Quarter",
+      },
+    ],
+  },
+  {
+    title: "Maruti Suzuki Vitara Brezza",
+    description:
+      "Compact white SUV with projector headlamps, black quilted interior seats, dual-tone alloy wheels, and agile ride comfort.",
+    seats: "Up to 4–5 passengers",
+    luggage: "2–3 bags",
+    acNote: "AC with cabin climate control",
+    bestSuitedTrips: ["Local Travel", "Airport Transfer", "Outstation", "Hourly Rentals"],
+    image: "/images/fleet-brezza-front.jpg",
+    galleryImages: [
+      {
+        src: "/images/fleet-brezza-front.jpg",
+        alt: "Maruti Suzuki Vitara Brezza white front exterior view with projector headlamps",
+        label: "Front View",
+      },
+      {
+        src: "/images/fleet-brezza-threequarter.jpg",
+        alt: "Maruti Suzuki Vitara Brezza pearl white 3/4 exterior angle with alloy wheels",
+        label: "3/4 View",
+      },
+      {
+        src: "/images/fleet-brezza-side.jpg",
+        alt: "Maruti Suzuki Vitara Brezza side profile with dual-tone alloys and side step",
+        label: "Side Profile",
+      },
+      {
+        src: "/images/fleet-brezza-rear.jpg",
+        alt: "Maruti Suzuki Vitara Brezza rear exterior view",
+        label: "Rear View",
+      },
+      {
+        src: "/images/fleet-brezza-interior.jpg",
+        alt: "Maruti Suzuki Vitara Brezza cockpit dashboard, push-start button, and black quilted leatherette seats",
+        label: "Cockpit & Seats",
+      },
+    ],
+  },
+  {
+    title: "12-Seater Tempo Traveller",
+    description:
+      "Clean 12-seater group Tempo Traveller with roof AC, luggage rails, and tinted panoramic windows for group tours and yatras.",
+    seats: "12 passengers",
+    luggage: "Roof & rear space",
+    acNote: "AC with roof unit & vents",
+    bestSuitedTrips: ["Group Tours", "Pilgrimage Tours", "Multi-Day Trips"],
+    image: "/images/fleet-tempo-12seater.jpg",
+  },
+  {
+    title: "Maruti Suzuki Swift (Hatchback)",
+    description: "Compact and economical 4-seater hatchback for city rides and short drops.",
+    seats: "Up to 4 passengers",
     luggage: "1–2 bags",
     acNote: "AC available on request",
+    bestSuitedTrips: ["Local Travel", "One-Way Drop", "Hourly Rentals"],
     image: "/images/fleet-hatchback.jpg",
   },
   {
-    title: "Sedans",
-    description: "Comfortable for airport and outstation trips.",
-    seats: "Up to 4",
+    title: "Maruti Suzuki Dzire (Sedan)",
+    description: "Comfortable compact sedan for airport transfers, darshan, and outstation trips.",
+    seats: "Up to 4 passengers",
     luggage: "2–3 bags",
     acNote: "AC available on request",
+    bestSuitedTrips: ["Airport Transfer", "One-Way", "Round Trip"],
     image: "/images/fleet-sedan.jpg",
   },
   {
-    title: "SUVs",
-    description: "Space and comfort for families.",
-    seats: "6–7",
+    title: "Maruti Suzuki Ertiga (MUV)",
+    description: "Roomy three-row MUV for longer family journeys and group errands.",
+    seats: "6–7 passengers",
     luggage: "3–4 bags",
     acNote: "AC available on request",
-    image: "/images/fleet-innova.jpg",
-  },
-  {
-    title: "MUVs",
-    description: "Roomy seating for longer journeys.",
-    seats: "6–7",
-    luggage: "3–4 bags",
-    acNote: "AC available on request",
+    bestSuitedTrips: ["Family Tours", "Round Trip", "Airport Transfer"],
     image: "/images/fleet-muv.jpg",
   },
   {
-    title: "Premium Cars",
-    description: "A more refined ride for special trips.",
-    seats: "Up to 4",
-    luggage: "2–3 bags",
-    acNote: "AC available on request",
-    image: "/images/fleet-premium.jpg",
-  },
-  {
-    title: "Luxury Cars",
-    description: "For weddings, VIPs and occasions.",
-    seats: "Up to 4",
-    luggage: "2–3 bags",
-    acNote: "AC available on request",
-    image: "/images/fleet-luxury.jpg",
-  },
-  {
-    title: "Tempo Travellers",
-    description: "Ideal for group tours and pilgrimages.",
-    seats: "To be confirmed",
-    luggage: "Roof & rear space",
-    acNote: "AC available on request",
-    image: "/images/fleet-tempo.jpg",
-  },
-  {
-    title: "Mini Buses",
-    description: "For larger groups and events.",
-    seats: "To be confirmed",
+    title: "AC Tourist Mini Bus",
+    description: "Spacious AC mini bus seating for larger groups and family events.",
+    seats: "Group capacity on enquiry",
     luggage: "Ample",
     acNote: "AC available on request",
+    bestSuitedTrips: ["Group Tours", "Multi-Day Trips", "Weddings"],
     image: "/images/fleet-minibus.jpg",
   },
   {
-    title: "Large Group Vehicles",
-    description: "Transport for big gatherings.",
-    seats: "To be confirmed",
+    title: "Luxury Touring Coach Bus",
+    description: "Dedicated group touring coach for community gatherings and temple yatras.",
+    seats: "Large group capacity on enquiry",
     luggage: "Ample",
     acNote: "AC available on request",
+    bestSuitedTrips: ["Community Yatras", "Corporate Events", "Multi-Day Trips"],
     image: "/images/fleet-coach.jpg",
   },
 ];
@@ -265,7 +395,7 @@ export const tourPackagesList: CardTourItem[] = [
   {
     title: "Group Tours",
     description: "Travel together in spacious vehicles.",
-    image: "/images/fleet-tempo.jpg",
+    image: "/images/fleet-tempo-12seater.jpg",
   },
   {
     title: "City Sightseeing",
@@ -280,7 +410,7 @@ export const tourPackagesList: CardTourItem[] = [
   {
     title: "Customized Tours",
     description: "Your route, your pace, your plan.",
-    image: "/images/fleet-muv.jpg",
+    image: "/images/fleet-brezza-threequarter.jpg",
   },
 ];
 
@@ -407,11 +537,11 @@ export const mockReviews: MockReview[] = [
     name: "Raghavendra Sharma",
     city: "Uppal, Hyderabad",
     trip: "Surendrapuri & Yadadri Day Tour",
-    vehicle: "Premium Car",
+    vehicle: "Toyota Innova Crysta",
     rating: 5,
     dateLabel: "Sep 2026",
     quote:
-      "Spotless executive sedan for our guests visiting from Pune. Having one dedicated vehicle and driver for both Yadadri temple and Surendrapuri made the day relaxed.",
+      "Spotless Innova Crysta for our guests visiting from Pune. Having one dedicated vehicle and driver for both Yadadri temple and Surendrapuri made the day relaxed.",
   },
   {
     id: "rev-6",
@@ -439,17 +569,135 @@ export const galleryFilters = [
 
 export type GalleryCategory = (typeof galleryFilters)[number];
 
-export const galleryTiles: Array<{
+export interface GalleryAlbumPhoto {
+  image: string;
+  caption: string;
+  label: string;
+}
+
+export interface GalleryTileItem {
   id: string;
+  title?: string;
   category: Exclude<GalleryCategory, "All">;
   image: string;
   caption: string;
-}> = [
+  album?: GalleryAlbumPhoto[];
+}
+
+export const galleryTiles: GalleryTileItem[] = [
+  {
+    id: "album-urbania",
+    title: "Force Motors Urbania",
+    category: "Our Vehicles",
+    image: "/images/fleet-urbania-front.jpg",
+    caption: "Force Motors Urbania — 5-photo exterior & cabin album",
+    album: [
+      {
+        image: "/images/fleet-urbania-front.jpg",
+        label: "Front Exterior",
+        caption: "Force Motors Urbania — metallic grey flagship luxury van (front view)",
+      },
+      {
+        image: "/images/fleet-urbania-rear.jpg",
+        label: "Side & Rear",
+        caption: "Force Motors Urbania — Yadadri Tours & Travels exterior & side profile",
+      },
+      {
+        image: "/images/fleet-urbania-entry.jpg",
+        label: "Entry Step",
+        caption: "Force Motors Urbania — wide sliding door with retractable footboard step",
+      },
+      {
+        image: "/images/fleet-urbania-interior-front.jpg",
+        label: "Full Cabin",
+        caption: "Force Motors Urbania — spacious cabin, overhead racks, curtains & roof AC",
+      },
+      {
+        image: "/images/fleet-urbania-interior-seats.jpg",
+        label: "Plush Seats",
+        caption: "Force Motors Urbania — quilted reclining seats for group comfort",
+      },
+    ],
+  },
+  {
+    id: "album-innova-crysta",
+    title: "Toyota Innova Crysta",
+    category: "Our Vehicles",
+    image: "/images/fleet-crysta-front.jpg",
+    caption: "Toyota Innova Crysta — 6-photo exterior & interior album",
+    album: [
+      {
+        image: "/images/fleet-crysta-front.jpg",
+        label: "Front View",
+        caption: "Toyota Innova Crysta — silver exterior front stance",
+      },
+      {
+        image: "/images/fleet-crysta-temple.jpg",
+        label: "Temple Arrival",
+        caption: "Toyota Innova Crysta — ready with puja garland at temple mandapam",
+      },
+      {
+        image: "/images/fleet-crysta-cabin.jpg",
+        label: "Passenger Cabin",
+        caption: "Toyota Innova Crysta — black leatherette 3-row seating & roof AC vents",
+      },
+      {
+        image: "/images/fleet-crysta-dashboard.jpg",
+        label: "Dashboard",
+        caption: "Toyota Innova Crysta — clean driver cockpit, AC controls & leather wheel",
+      },
+      {
+        image: "/images/fleet-crysta-sunset.jpg",
+        label: "Golden Hour",
+        caption: "Toyota Innova Crysta — silver MPV at golden sunset on highway duty",
+      },
+      {
+        image: "/images/fleet-crysta-rear.jpg",
+        label: "Rear Quarter",
+        caption: "Toyota Innova Crysta — rear profile with Crysta badging & alloy wheels",
+      },
+    ],
+  },
+  {
+    id: "album-vitara-brezza",
+    title: "Maruti Suzuki Vitara Brezza",
+    category: "Our Vehicles",
+    image: "/images/fleet-brezza-front.jpg",
+    caption: "Maruti Suzuki Vitara Brezza — 5-photo exterior & cabin album",
+    album: [
+      {
+        image: "/images/fleet-brezza-front.jpg",
+        label: "Front View",
+        caption: "Maruti Suzuki Vitara Brezza — front grille & projector headlamps",
+      },
+      {
+        image: "/images/fleet-brezza-threequarter.jpg",
+        label: "3/4 View",
+        caption: "Maruti Suzuki Vitara Brezza — clean pearl white exterior 3/4 view",
+      },
+      {
+        image: "/images/fleet-brezza-side.jpg",
+        label: "Side Profile",
+        caption: "Maruti Suzuki Vitara Brezza — full side profile with dual-tone alloy wheels",
+      },
+      {
+        image: "/images/fleet-brezza-rear.jpg",
+        label: "Rear View",
+        caption: "Maruti Suzuki Vitara Brezza — rear tailgate & bumper styling",
+      },
+      {
+        image: "/images/fleet-brezza-interior.jpg",
+        label: "Cockpit & Seats",
+        caption: "Maruti Suzuki Vitara Brezza — black quilted leatherette seats & steering cockpit",
+      },
+    ],
+  },
   {
     id: "g1",
+    title: "Maruti Suzuki Dzire (Sedan)",
     category: "Our Vehicles",
-    image: "/images/fleet-luxury.jpg",
-    caption: "Executive luxury sedans & sanitized SUVs for special journeys",
+    image: "/images/fleet-sedan.jpg",
+    caption: "Maruti Suzuki Dzire AC sedans for comfortable airport and highway journeys",
   },
   {
     id: "g2",
@@ -477,9 +725,10 @@ export const galleryTiles: Array<{
   },
   {
     id: "g6",
+    title: "12-Seater Tempo Traveller",
     category: "Group Tours",
-    image: "/images/fleet-tempo.jpg",
-    caption: "Spacious Tempo Travellers and coaches for group yatras",
+    image: "/images/fleet-tempo-12seater.jpg",
+    caption: "12-Seater AC Tempo Traveller for group yatras and outstation tours",
   },
   {
     id: "g7",
@@ -524,7 +773,7 @@ export const faqQuestions: Array<{ question: string; answer: string }> = [
   {
     question: "What types of vehicles are available?",
     answer:
-      "Our fleet includes Hatchbacks, Sedans, SUVs, MUVs, Premium Cars, Luxury Cars, Tempo Travellers, Mini Buses, and Large Group Vehicles.",
+      "Our fleet includes Force Motors Urbania, Toyota Innova Crysta, Maruti Suzuki Vitara Brezza, 12-Seater Tempo Traveller, Maruti Suzuki Swift, Maruti Suzuki Dzire, Maruti Suzuki Ertiga, AC Tourist Mini Buses, and Luxury Touring Coaches.",
   },
   {
     question: "Can I book a customized tour?",
@@ -543,13 +792,15 @@ export const faqQuestions: Array<{ question: string; answer: string }> = [
   },
 ];
 
-export const footerServiceNames = [
-  "Local Cab Services",
-  "Airport Pickup and Drop",
-  "Outstation Cab Services",
-  "One-Way Taxi Services",
-  "Round-Trip Taxi Services",
-  "Car Rentals",
+export const footerServiceLinks = [
+  { label: "Airport Transfer", slug: "airport-transfer" },
+  { label: "Outstation Trips", slug: "outstation-trips" },
+  { label: "Pilgrimage Tours", slug: "pilgrimage-tours" },
+  { label: "Tour Packages", slug: "tour-packages" },
+  { label: "Hourly Rentals", slug: "hourly-rentals" },
+  { label: "Round Trips", slug: "round-trips" },
+  { label: "Multi-Day Trips", slug: "multi-day-trips" },
+  { label: "Local Cab Services", slug: "local-cab-services" },
 ] as const;
 
 export const footerPackageNames = [

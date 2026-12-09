@@ -83,6 +83,22 @@ export function PageMotion({
     const el = ref.current;
     if (!el) return;
 
+    let rafId = 0;
+    const revealIfInView = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 60 && rect.bottom > -60) {
+        rafId = window.requestAnimationFrame(() => {
+          setRevealed(true);
+        });
+        return true;
+      }
+      return false;
+    };
+
+    if (revealIfInView()) {
+      return () => window.cancelAnimationFrame(rafId);
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -93,11 +109,14 @@ export function PageMotion({
           }
         }
       },
-      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.01, rootMargin: "60px 0px 60px 0px" }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(rafId);
+    };
   }, [reducedMotion]);
 
   const isVisible = reducedMotion || revealed;

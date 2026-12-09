@@ -59,24 +59,48 @@ const manrope = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://yadadritoursandtravels.com"),
   title: {
-    default: `${siteInfo.fullBrand} – Yadagirigutta Cabs, Pilgrimage Packages & Hyderabad Airport Taxi`,
+    default: `${siteInfo.fullBrand} – Best 24 Hours Taxi Service in Hyderabad, Outstation Cabs & Telangana Temple Tour Packages`,
     template: `%s | ${siteInfo.fullBrand}`,
   },
   description:
-    "Book Yadadri Tours & Travels for Yadagirigutta Sri Lakshmi Narasimha Swamy darshan cabs, RGIA Hyderabad airport pickup & drop, Innova Crysta & Tempo Traveller rentals, and Srisailam, Tirupati, Shirdi tour packages.",
+    "Book 24/7 doorstep taxi services in Hyderabad & Yadagirigutta: local & outstation cabs from Hyderabad, one-way & round-trip taxi with driver, RGIA airport transfers, Hyderabad sightseeing taxi, and Yadagirigutta, Srisailam, Tirupati, Warangal, Basara, Ramappa & Vijayawada tour packages.",
   keywords: [
-    "Yadadri Tours and Travels",
-    "Yadagirigutta cab booking",
-    "Hyderabad to Yadadri taxi",
-    "RGIA airport to Yadadri cab",
-    "Yadadri temple tour package",
-    "Srisailam cab package from Hyderabad",
-    "Tirupati tour package from Hyderabad",
-    "Swarnagiri temple cab",
-    "Surendrapuri tour cab",
-    "Tempo Traveller rental Yadagirigutta",
-    "Innova Crysta rental Hyderabad",
-    "Telangana pilgrimage tour operator",
+    "taxi services in hyderabad",
+    "best taxi service in hyderabad",
+    "cab services in hyderabad",
+    "cab booking hyderabad",
+    "book taxi in hyderabad",
+    "online cab booking hyderabad",
+    "car rental with driver hyderabad",
+    "local taxi service hyderabad",
+    "24 hours taxi service hyderabad",
+    "affordable taxi service hyderabad",
+    "private taxi in hyderabad",
+    "family cab service hyderabad",
+    "one way taxi hyderabad",
+    "round trip taxi hyderabad",
+    "doorstep cab service hyderabad",
+    "outstation cabs from hyderabad",
+    "outstation taxi service hyderabad",
+    "hyderabad outstation cab booking",
+    "one way outstation taxi hyderabad",
+    "round trip cab hyderabad",
+    "intercity taxi service hyderabad",
+    "family outstation cab hyderabad",
+    "private car rental hyderabad",
+    "long distance taxi hyderabad",
+    "outstation car with driver hyderabad",
+    "hyderabad to yadagirigutta cab",
+    "hyderabad to srisailam taxi",
+    "hyderabad to tirupati cab",
+    "hyderabad to vijayawada taxi",
+    "hyderabad to warangal cab",
+    "hyderabad to basara taxi",
+    "hyderabad to ramappa temple cab",
+    "hyderabad sightseeing taxi",
+    "yadagirigutta tour packages",
+    "srisailam tour packages from hyderabad",
+    "telangana temple tour packages",
   ],
   alternates: {
     canonical: "/",
@@ -86,9 +110,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "https://yadadritoursandtravels.com",
     siteName: siteInfo.fullBrand,
-    title: `${siteInfo.fullBrand} – ${siteInfo.tagline}`,
+    title: `${siteInfo.fullBrand} – 24/7 Hyderabad Taxi, Outstation Cabs & Temple Tour Packages`,
     description:
-      "Local & outstation cabs, RGIA airport transfers, Innova Crystas, Tempo Travellers, and sacred pilgrimage tours from Yadadri and Hyderabad.",
+      "Affordable 24/7 doorstep cab booking in Hyderabad: private car rental with driver, one-way & round-trip outstation taxis, and Telangana temple tour packages to Yadagirigutta, Srisailam, Tirupati, Warangal, Basara, Ramappa & Vijayawada.",
     images: [
       {
         url: "/images/place-yadadri.jpg",
@@ -100,9 +124,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteInfo.fullBrand} – ${siteInfo.tagline}`,
+    title: `${siteInfo.fullBrand} – Hyderabad Taxi, Outstation Cabs & Temple Tours`,
     description:
-      "Trusted Yadagirigutta & Hyderabad cab services, airport transfers, and South India pilgrimage packages.",
+      "24/7 cab booking in Hyderabad, one-way & round-trip outstation taxis with driver, and Telangana temple tour packages.",
     images: ["/images/place-yadadri.jpg"],
   },
   robots: {
@@ -123,17 +147,62 @@ const travelAgencyJsonLd = {
   "@type": ["TravelAgency", "LocalBusiness"],
   name: siteInfo.fullBrand,
   description:
-    "24/7 local & outstation cab services, RGIA Hyderabad airport pickups & drops, Tempo Travellers, and Yadagirigutta, Srisailam, Tirupati & Shirdi pilgrimage tour packages.",
+    "24 hours doorstep taxi services in Hyderabad & Uppal: local cabs, one-way & round-trip outstation taxis with driver, RGIA airport pickups, Hyderabad sightseeing, and Yadagirigutta, Srisailam, Tirupati, Vijayawada, Warangal, Basara & Ramappa Temple tour packages.",
   url: "https://yadadritoursandtravels.com",
-  telephone: "+91-00000-00000",
+  telephone: "+91-63013-48083",
   email: siteInfo.email,
   priceRange: "₹₹",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Plot No. 11, New Shanthi Nagar, Uppal",
+    addressLocality: "Hyderabad",
+    addressRegion: "Telangana",
+    addressCountry: "IN",
+  },
   areaServed: [
-    { "@type": "City", name: "Yadagirigutta" },
     { "@type": "City", name: "Hyderabad" },
+    { "@type": "City", name: "Yadagirigutta" },
+    { "@type": "City", name: "Warangal" },
+    { "@type": "City", name: "Srisailam" },
+    { "@type": "City", name: "Vijayawada" },
+    { "@type": "City", name: "Tirupati" },
+    { "@type": "City", name: "Basara" },
     { "@type": "State", name: "Telangana" },
     { "@type": "State", name: "Andhra Pradesh" },
   ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Hyderabad Cab, Outstation Taxi & Temple Tour Services",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "24 Hours Local & Doorstep Cab Services in Hyderabad",
+          description:
+            "Affordable private family taxi service, local hourly rentals, car rental with driver, and sightseeing cabs in Hyderabad.",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Outstation Cabs from Hyderabad (One-Way & Round Trip)",
+          description:
+            "Intercity, long-distance, and family outstation taxi service with driver from Hyderabad to Vijayawada, Warangal, Tirupati, Srisailam, Basara, Ramappa Temple, and Yadagirigutta.",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Telangana Temple & Pilgrimage Tour Packages",
+          description:
+            "Dedicated Yadagirigutta tour packages, Srisailam tour packages from Hyderabad, Basara, Ramappa Temple, Bhadrachalam, and Tirupati packages.",
+        },
+      },
+    ],
+  },
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: [

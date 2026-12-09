@@ -4,21 +4,29 @@ import { FleetCarousel } from "@/components/FleetCarousel";
 import { ContactSection } from "@/components/ContactSection";
 
 export const metadata: Metadata = {
-  title: "Our AC Fleet – Sedans, Innova SUVs, Tempo Travellers & Mini Buses",
+  title:
+    "Our AC Fleet – Force Motors Urbania, Innova Crysta, Vitara Brezza & 12-Seater Tempo Traveller",
   description:
-    "Explore our clean AC fleet: Hatchbacks, Sedans (Dzire/Amaze), SUVs (Innova Crysta), MUVs (Ertiga), Luxury Cars, Tempo Travellers, Mini Buses, and Large Group Coaches.",
+    "Explore our clean AC fleet for private car rental and outstation car with driver in Hyderabad: Force Motors Urbania, Toyota Innova Crysta, Maruti Suzuki Vitara Brezza, 12-Seater Tempo Traveller, Maruti Suzuki Swift, Maruti Suzuki Dzire, Maruti Suzuki Ertiga, AC Mini Buses & Coaches.",
   keywords: [
-    "Innova Crysta rental Yadadri",
-    "Tempo Traveller hire Yadagirigutta",
-    "17 seater Tempo Traveller Hyderabad",
-    "27 seater mini bus rental Yadadri",
-    "sedan cab rental Hyderabad to Yadadri",
+    "car rental with driver hyderabad",
+    "private car rental hyderabad",
+    "outstation car with driver hyderabad",
+    "family cab service hyderabad",
+    "private taxi in hyderabad",
+    "Force Motors Urbania rental Hyderabad",
+    "Toyota Innova Crysta rental Hyderabad",
+    "Maruti Suzuki Vitara Brezza rental Hyderabad",
+    "Maruti Suzuki Swift Dzire cab Yadadri",
+    "Maruti Suzuki Ertiga MUV rental Hyderabad",
+    "12 seater Tempo Traveller Hyderabad",
+    "AC Tourist Mini Bus rental Yadadri",
   ],
   alternates: { canonical: "/fleet" },
   openGraph: {
     title: "Our Vehicle Fleet | Yadadri Tours & Travels",
     description:
-      "Hatchbacks, Sedans, SUVs, MUVs, Premium & Luxury Cars, Tempo Travellers, Mini Buses, and Coaches.",
+      "Force Motors Urbania, Toyota Innova Crysta, Maruti Suzuki Vitara Brezza, 12-Seater Tempo Traveller, Swift, Dzire, Ertiga & Group Coaches with driver in Hyderabad.",
     url: "/fleet",
   },
 };

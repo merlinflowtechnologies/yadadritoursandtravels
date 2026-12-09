@@ -3,7 +3,7 @@ import { Mail, MapPin, MessageCircle, Phone, ArrowUpRight } from "lucide-react";
 import {
   defaultWhatsAppUrl,
   footerPackageNames,
-  footerServiceNames,
+  footerServiceLinks,
   navLinks,
   siteInfo,
 } from "@/data/siteData";
@@ -81,13 +81,13 @@ export function SiteFooter() {
               Services
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-navy-foreground/85">
-              {footerServiceNames.map((svc) => (
-                <li key={svc}>
+              {footerServiceLinks.map((svc) => (
+                <li key={svc.slug}>
                   <Link
-                    href={`/services#${toAnchorSlug(svc)}`}
+                    href={`/services/${svc.slug}`}
                     className="inline-block transition hover:text-gold"
                   >
-                    {svc}
+                    {svc.label}
                   </Link>
                 </li>
               ))}

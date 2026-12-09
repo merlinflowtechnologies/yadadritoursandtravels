@@ -11,6 +11,8 @@ export const metadata: Metadata = {
     "Call or WhatsApp Yadadri Tours & Travels 24/7 for instant Yadagirigutta cab quotes, RGIA airport pickups, Tempo Travellers, and customized pilgrimage tour enquiries.",
   keywords: [
     "Yadadri Tours and Travels phone number",
+    "Yadadri Tours and Travels Uppal",
+    "cab service New Shanthi Nagar Uppal",
     "Yadagirigutta cab contact WhatsApp",
     "book taxi Hyderabad to Yadadri",
   ],

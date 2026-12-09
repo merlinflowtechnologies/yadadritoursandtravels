@@ -67,58 +67,56 @@ export function ServicesSection({
           </div>
         </PageMotion>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {servicesList.map((service, idx) => {
-            const waUrl = buildWhatsAppEnquiryUrl(
-              `Hello Yadadri Tours & Travels, I'd like to know more about ${service.title}.`
-            );
-            return (
-              <PageMotion
-                key={service.title}
-                preset={motionPreset}
-                index={idx}
-                delayMs={idx * 60}
-                className="flex scroll-mt-28"
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {servicesList.map((service, idx) => (
+            <PageMotion
+              key={service.slug}
+              preset={motionPreset}
+              index={idx}
+              delayMs={idx * 55}
+              className="flex scroll-mt-28"
+            >
+              <Tilt3DCard
+                maxTilt={motionPreset === "isometric" ? 10 : 7}
+                className="group flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft"
               >
-                <Tilt3DCard
-                  maxTilt={motionPreset === "isometric" ? 10 : 7}
-                  className="group flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft"
+                <Link
+                  href={`/services/${service.slug}`}
+                  id={service.slug}
+                  className="relative aspect-[16/10] w-full scroll-mt-28 overflow-hidden bg-muted"
                 >
-                  <div
-                    id={toAnchorSlug(service.title)}
-                    className="relative aspect-[16/10] w-full scroll-mt-28 overflow-hidden bg-muted"
-                  >
-                    <Image
-                      src={service.image}
-                      alt={service.alt}
-                      fill
-                      className="object-cover transition duration-500 group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-2xl font-bold text-navy">
+                  <Image
+                    src={service.image}
+                    alt={service.alt}
+                    fill
+                    className={`object-cover transition duration-500 group-hover:scale-105 ${
+                      service.imageClass ?? "object-center"
+                    }`}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                  />
+                </Link>
+                <div className="flex flex-1 flex-col p-6">
+                  <Link href={`/services/${service.slug}`}>
+                    <h3 className="font-display text-2xl font-bold text-navy transition group-hover:text-gold">
                       {service.title}
                     </h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                      {service.description}
-                    </p>
-                    <div className="mt-5">
-                      <a
-                        href={waUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition hover:text-gold"
-                      >
-                        Explore More
-                        <ArrowRight className="h-4 w-4" />
-                      </a>
-                    </div>
+                  </Link>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {service.description}
+                  </p>
+                  <div className="mt-5">
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition hover:text-gold"
+                    >
+                      Explore More
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
                   </div>
-                </Tilt3DCard>
-              </PageMotion>
-            );
-          })}
+                </div>
+              </Tilt3DCard>
+            </PageMotion>
+          ))}
         </div>
       </div>
     </section>

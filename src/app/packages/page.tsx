@@ -7,21 +7,27 @@ import {
 import { ContactSection } from "@/components/ContactSection";
 
 export const metadata: Metadata = {
-  title: "Yadadri, Srisailam, Tirupati & Family Tour Packages",
+  title:
+    "Yadagirigutta, Srisailam & Telangana Temple Tour Packages | Hyderabad Sightseeing Taxi",
   description:
-    "Explore customized Family Tours, Spiritual Temple Tours, Weekend Getaways, Holiday Packages, City Sightseeing, and Group Tours from Yadadri & Hyderabad.",
+    "Book Yadagirigutta tour packages, Srisailam tour packages from Hyderabad, Telangana temple tour packages (Basara, Ramappa, Swarnagiri, Surendrapuri), Tirupati family packages & Hyderabad sightseeing taxi.",
   keywords: [
-    "Yadadri temple tour package",
-    "Srisailam 2 day tour package Hyderabad",
+    "yadagirigutta tour packages",
+    "srisailam tour packages from hyderabad",
+    "telangana temple tour packages",
+    "hyderabad sightseeing taxi",
     "Tirupati family tour package",
     "Swarnagiri and Surendrapuri cab package",
+    "hyderabad to ramappa temple cab",
+    "hyderabad to basara taxi",
     "Telangana weekend getaway packages",
   ],
   alternates: { canonical: "/packages" },
   openGraph: {
-    title: "Tour Packages & Pilgrimage Circuits | Yadadri Tours & Travels",
+    title:
+      "Yadagirigutta, Srisailam & Telangana Temple Tour Packages | Yadadri Tours & Travels",
     description:
-      "Family tours, spiritual temple circuits, weekend escapes, and customized group itineraries.",
+      "Private family tour packages, Telangana temple circuits, Hyderabad sightseeing cabs, and weekend holiday transport.",
     url: "/packages",
   },
 };

@@ -8,21 +8,41 @@ import {
 import { ContactSection } from "@/components/ContactSection";
 
 export const metadata: Metadata = {
-  title: "Cab, Airport Pickup & Car Rental Services | Yadagirigutta & Hyderabad",
+  title:
+    "24 Hours Taxi Services in Hyderabad – Local Cabs, One-Way, Round-Trip & Outstation Car with Driver",
   description:
-    "Book Local Cab Services, RGIA Airport Pickup & Drop, Outstation Cabs, One-Way Taxi, Round-Trip Taxi, and Chauffeur Car Rentals across Yadadri and Hyderabad.",
+    "Best taxi & cab services in Hyderabad: 24 hours affordable doorstep cab booking, local taxi service, family outstation cabs from Hyderabad, one-way & round-trip intercity taxis, and RGIA airport transfers.",
   keywords: [
-    "Yadadri local cab services",
-    "RGIA airport pickup and drop to Yadagirigutta",
-    "outstation cab services Hyderabad",
-    "one way taxi Yadadri",
-    "round trip cab Yadagirigutta",
+    "taxi services in hyderabad",
+    "best taxi service in hyderabad",
+    "cab services in hyderabad",
+    "cab booking hyderabad",
+    "book taxi in hyderabad",
+    "online cab booking hyderabad",
+    "car rental with driver hyderabad",
+    "local taxi service hyderabad",
+    "24 hours taxi service hyderabad",
+    "affordable taxi service hyderabad",
+    "private taxi in hyderabad",
+    "family cab service hyderabad",
+    "one way taxi hyderabad",
+    "round trip taxi hyderabad",
+    "doorstep cab service hyderabad",
+    "outstation cabs from hyderabad",
+    "outstation taxi service hyderabad",
+    "hyderabad outstation cab booking",
+    "one way outstation taxi hyderabad",
+    "round trip cab hyderabad",
+    "intercity taxi service hyderabad",
+    "family outstation cab hyderabad",
+    "long distance taxi hyderabad",
+    "outstation car with driver hyderabad",
   ],
   alternates: { canonical: "/services" },
   openGraph: {
-    title: "Services for Every Journey | Yadadri Tours & Travels",
+    title: "24/7 Hyderabad Taxi & Outstation Cab Services | Yadadri Tours & Travels",
     description:
-      "Local cabs, RGIA airport transfers, outstation taxis, one-way & round-trip rentals tailored to your schedule.",
+      "Local cabs, doorstep pickups, RGIA airport transfers, and one-way or round-trip outstation taxis from Hyderabad with experienced drivers.",
     url: "/services",
   },
 };

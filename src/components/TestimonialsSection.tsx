@@ -83,7 +83,8 @@ export function TestimonialsSection() {
 
   let userReviews: MockReview[] = [];
   try {
-    const parsed = JSON.parse(rawStored);
+    const trimmed = rawStored.trim();
+    const parsed = trimmed ? JSON.parse(trimmed) : [];
     if (Array.isArray(parsed)) {
       userReviews = parsed;
     }

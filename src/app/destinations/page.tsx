@@ -7,21 +7,27 @@ import {
 import { ContactSection } from "@/components/ContactSection";
 
 export const metadata: Metadata = {
-  title: "Popular Destinations – Yadagirigutta, Hyderabad, Srisailam, Tirupati & Shirdi",
+  title:
+    "Hyderabad to Yadagirigutta, Srisailam, Tirupati, Warangal, Vijayawada, Basara & Ramappa Cab",
   description:
-    "Travel comfortably to Yadagirigutta, Hyderabad, Srisailam, Tirupati, Shirdi, Sabarimala, Swarnagiri, Surendrapuri, Vijayawada, Visakhapatnam, Pune, Bengaluru & Chennai.",
+    "Direct private outstation taxis from Hyderabad to Yadagirigutta cab, Srisailam taxi, Tirupati cab, Vijayawada taxi, Warangal cab, Basara taxi, Ramappa Temple cab & Hyderabad sightseeing.",
   keywords: [
-    "Yadagirigutta temple travel",
-    "Hyderabad to Srisailam cab",
-    "Hyderabad to Tirupati cab",
-    "Hyderabad to Vijayawada taxi",
+    "hyderabad to yadagirigutta cab",
+    "hyderabad to srisailam taxi",
+    "hyderabad to tirupati cab",
+    "hyderabad to vijayawada taxi",
+    "hyderabad to warangal cab",
+    "hyderabad to basara taxi",
+    "hyderabad to ramappa temple cab",
+    "hyderabad sightseeing taxi",
     "Hyderabad to Shirdi tour cab",
   ],
   alternates: { canonical: "/destinations" },
   openGraph: {
-    title: "Popular Pilgrimage & Holiday Destinations | Yadadri Tours & Travels",
+    title:
+      "Outstation Cab Routes & Temple Destinations from Hyderabad | Yadadri Tours & Travels",
     description:
-      "Direct private cabs to Yadagirigutta, Srisailam, Tirupati, Shirdi, Vijayawada, Visakhapatnam & major South Indian cities.",
+      "Direct intercity taxis from Hyderabad to Yadagirigutta, Srisailam, Tirupati, Vijayawada, Warangal, Basara & Ramappa Temple.",
     url: "/destinations",
   },
 };
