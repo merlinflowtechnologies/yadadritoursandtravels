@@ -175,9 +175,10 @@ export function HeroBookingSection() {
               className="animate-hero-enter mt-3 max-w-xl text-base leading-relaxed text-navy-foreground/85"
               style={{ animationDelay: "210ms" }}
             >
-              From comfortable local rides to unforgettable road trips and
-              spiritual pilgrimages, Yadadri Tours &amp; Travels brings your
-              travel experiences closer to you.
+              24/7 doorstep taxi &amp; cab service in Hyderabad — online cab
+              booking for local hourly rides, car rentals with driver, RGIA
+              airport transfers, one-way &amp; round-trip outstation cabs, and
+              Telangana temple tour packages.
             </p>
 
             <div

@@ -54,8 +54,9 @@ export function ServicesSection({
                 Services for Every Journey
               </h2>
               <p className="mt-2 max-w-2xl text-base text-muted-foreground">
-                Explore local hourly slabs, RGIA airport transfers, one-way drops,
-                and dedicated round-trip cab packages.
+                24-hour doorstep cab booking in Hyderabad for local taxi rides,
+                car rentals with driver, RGIA airport pickups, and affordable
+                one-way or round-trip outstation taxis.
               </p>
             </div>
 
@@ -317,9 +318,9 @@ export function PilgrimageSection({
                 Pilgrimage &amp; Temple Tours
               </h2>
               <p className="mt-2 text-base text-muted-foreground">
-                Tap any shrine to view the full darshan itinerary, approximate
-                starting fares, distance, stops covered, and available cab
-                options.
+                Book Telangana temple tour packages &amp; all-India pilgrimages
+                covering Yadagirigutta, Srisailam, Tirupati, Basara &amp;
+                Ramappa — view itineraries, approximate fares, and cab options.
               </p>
             </div>
             <Link

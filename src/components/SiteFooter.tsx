@@ -158,10 +158,42 @@ export function SiteFooter() {
               })}
               <li>
                 <Link
+                  href="/packages/telangana-temple-tour-packages"
+                  className="inline-block transition hover:text-gold"
+                >
+                  Telangana Temple Tour Packages
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/packages/srisailam"
                   className="inline-block transition hover:text-gold"
                 >
-                  Srisailam Jyotirlinga Tour
+                  Srisailam Tour Packages
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/destinations/basara"
+                  className="inline-block transition hover:text-gold"
+                >
+                  Hyderabad to Basara Taxi
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/destinations/ramappa-temple"
+                  className="inline-block transition hover:text-gold"
+                >
+                  Hyderabad to Ramappa Cab
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/destinations/tirupati"
+                  className="inline-block transition hover:text-gold"
+                >
+                  Hyderabad to Tirupati Cab
                 </Link>
               </li>
               <li>

@@ -8,7 +8,7 @@ import {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://yadadritoursandtravels.com";
-  const lastModified = new Date("2026-11-30T00:00:00Z");
+  const lastModified = new Date("2026-12-09T00:00:00Z");
 
   const entries: Array<{
     path: string;

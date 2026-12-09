@@ -35,6 +35,21 @@ export function generateStaticParams() {
   return servicesList.map((service) => ({ slug: service.slug }));
 }
 
+const SERVICE_SEO_TITLES: Record<string, string> = {
+  "local-cab-services":
+    "Local Taxi Service in Hyderabad – 24/7 Affordable Doorstep Cab Booking",
+  "airport-pickup-and-drop":
+    "RGIA Airport Taxi Hyderabad – 24/7 Pickup & Drop to City & Yadagirigutta",
+  "outstation-cab-services":
+    "Outstation Cabs from Hyderabad – Intercity Taxi & Car with Driver",
+  "one-way-taxi-services":
+    "One Way Taxi Hyderabad – Outstation & Intercity Drops at Fair Fares",
+  "round-trip-taxi-services":
+    "Round Trip Taxi Hyderabad – Family Outstation & Temple Darshan Cabs",
+  "car-rentals":
+    "Private Car Rental with Driver Hyderabad – Family, Luxury & Group Fleet",
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -43,13 +58,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = servicesList.find((item) => item.slug === slug);
   if (!service) return { title: "Service Not Found" };
-  const description = `${service.description} Approximate tariffs starting from ${service.approxStartingFrom}. Confirm your quote 24/7 across Hyderabad, Yadagirigutta & All-India highways with ${siteInfo.fullBrand}.`;
+  const seoTitle =
+    SERVICE_SEO_TITLES[service.slug] ??
+    `${service.title} in Hyderabad & Yadagirigutta – Approx Fares & Details`;
+  const description = `${service.description} Approximate tariffs starting from ${service.approxStartingFrom}. Online cab booking 24/7 with doorstep pickup across Hyderabad, Yadagirigutta & all over India by ${siteInfo.fullBrand}.`;
   return {
-    title: `${service.title} in Hyderabad & Yadagirigutta – Approx Fares & Details`,
+    title: seoTitle,
     description,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
-      title: `${service.title} | ${siteInfo.fullBrand}`,
+      title: `${seoTitle} | ${siteInfo.fullBrand}`,
       description,
       url: `/services/${service.slug}`,
       images: [{ url: service.image, alt: service.alt }],

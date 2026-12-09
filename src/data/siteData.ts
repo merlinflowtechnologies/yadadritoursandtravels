@@ -194,18 +194,18 @@ export const servicesList: ServiceItem[] = [
     slug: "local-cab-services",
     title: "Local Cab Services",
     description:
-      "4Hr/40Km, 8Hr/80Km, and 12Hr/120Km city packages for errands, meetings, shopping, and temple visits.",
+      "24/7 doorstep local taxi service in Hyderabad (4Hr/40Km, 8Hr/80Km, 12Hr/120Km) for affordable family errands, office travel & temple visits.",
     image: "/images/fleet-hatchback.jpg",
     alt: "Compact white hatchback parked along a city avenue for local cab rides",
     exploreHref: "/services/local-cab-services",
-    tag: "4Hr / 8Hr / 12Hr Slabs",
+    tag: "24Hr Doorstep Taxi",
     approxStartingFrom: "~₹1,400",
-    billingModel: "Time & Kilometer Local City Slabs (4Hr, 8Hr, 12Hr)",
+    billingModel: "24/7 Local Taxi Service Hyderabad • 4Hr, 8Hr & 12Hr Slabs",
     highlights: [
-      "Multiple city pickups and drop-offs under one dedicated cab booking",
-      "Chauffeur stays with you across shopping malls, hospitals, offices, and temples",
-      "Available across Hatchbacks, Sedans, Ertiga MUVs, Innova Crysta & Tempo Travellers",
-      "Clean cabin with chilled AC and punctual 15–30 min GHMC / Yadadri dispatch",
+      "Doorstep cab service in Hyderabad with 15–30 min GHMC & Yadadri pickup",
+      "Affordable private & family taxi in Hyderabad across multiple daily stops",
+      "Chauffeur stays with you across shopping malls, hospitals, offices & temples",
+      "Instant online cab booking across Hatchbacks, Sedans, Ertiga, Innova Crysta & Tempo Travellers",
     ],
     rateBreakdown: [
       {
@@ -286,18 +286,18 @@ export const servicesList: ServiceItem[] = [
     slug: "outstation-cab-services",
     title: "Outstation Cab Services",
     description:
-      "Point-to-point and multi-day highway cabs across Telangana, Andhra Pradesh, Karnataka, and Maharashtra.",
+      "24/7 outstation cabs from Hyderabad for one-way, round-trip, and long-distance intercity car rentals with driver across India.",
     image: "/images/fleet-innova.jpg",
     alt: "Innova SUV on an outstation highway overlooking Deccan hills",
     exploreHref: "/services/outstation-cab-services",
-    tag: "Verified Highway Drivers",
+    tag: "Intercity & Highway Cabs",
     approxStartingFrom: "~₹11/km",
-    billingModel: "Outstation Per-Km Highway Tariff + Multi-Day Retention",
+    billingModel: "Outstation Car with Driver Hyderabad • One-Way & Round-Trip",
     highlights: [
-      "Highway-tested AC cabs serviced before every inter-state departure",
-      "Polite chauffeurs experienced on Nallamala ghats, NH44, NH65 & Tirumala routes",
-      "Same vehicle & driver retained across multi-city family holidays and yatras",
-      "Inter-state permits, toll estimates & driver allowance clarified upfront",
+      "Family outstation cabs & intercity taxi service from Hyderabad with doorstep pickup",
+      "Highway-tested AC cabs and long-distance chauffeurs on Nallamala, NH44 & NH65 corridors",
+      "Same car and driver retained across multi-day outstation trips and pilgrimage tours",
+      "Transparent per-km tariff, state permits, toll estimates & driver allowance upfront",
     ],
     rateBreakdown: [
       {
@@ -332,18 +332,18 @@ export const servicesList: ServiceItem[] = [
     slug: "one-way-taxi-services",
     title: "One-Way Taxi Services",
     description:
-      "Pay only for the distance you travel one way on popular airport, Yadadri, and intercity corridors.",
+      "Affordable one-way taxi in Hyderabad and one-way outstation intercity cabs — pay only for your drop distance.",
     image: "/images/fleet-muv.jpg",
     alt: "Spacious silver MPV on an open highway for one-way intercity drops",
     exploreHref: "/services/one-way-taxi-services",
-    tag: "One-Way Corridor Drops",
+    tag: "One-Way Outstation Drops",
     approxStartingFrom: "~₹1,200",
-    billingModel: "Single-Side Drop Only • No Two-Way Round-Trip Return Burden",
+    billingModel: "One-Way Taxi Hyderabad • Doorstep Intercity Drop Only",
     highlights: [
-      "Pay solely for your one-way drop instead of booking an unnecessary round trip",
-      "Doorstep pickup from home, hotel, or office and direct drop at destination",
-      "Popular for intercity relocations, medical visits, college drops & one-side yatras",
-      "Private AC cab exclusively for your family — never shared with strangers",
+      "Pay solely for your one-way outstation drop instead of an unnecessary return fare",
+      "Doorstep pickup from home, hotel, or office in Hyderabad and direct city drop",
+      "Popular for Vijayawada, Warangal, Basara, Ramappa, Tirupati, Bangalore & Pune drops",
+      "Private AC taxi exclusively for your family — never shared with strangers",
     ],
     rateBreakdown: [
       {
@@ -378,13 +378,13 @@ export const servicesList: ServiceItem[] = [
     slug: "round-trip-taxi-services",
     title: "Round-Trip Taxi Services",
     description:
-      "Dedicated vehicle and courteous chauffeur waiting patiently for your entire darshan or family itinerary.",
+      "Dedicated round-trip taxi and family cab in Hyderabad with a courteous chauffeur waiting through your darshan or holiday.",
     image: "/images/fleet-premium.jpg",
     alt: "Executive sedan ready for comfortable family round-trip journeys",
     exploreHref: "/services/round-trip-taxi-services",
-    tag: "Same Car & Driver",
+    tag: "Round-Trip Family Cabs",
     approxStartingFrom: "~₹2,000",
-    billingModel: "Full Return Retention • Unhurried Darshan & Sightseeing Waiting",
+    billingModel: "Round-Trip Cab Hyderabad • Full Return Retention & Waiting",
     highlights: [
       "Zero rush during temple darshan — chauffeur waits calmly at designated parking zones",
       "Keep extra bags, prasad boxes, or luggage safely inside the car while visiting",
@@ -424,13 +424,13 @@ export const servicesList: ServiceItem[] = [
     slug: "car-rentals",
     title: "Car Rentals",
     description:
-      "Chauffeur-driven sedans, luxury cars, Tempo Travellers, and coaches for weddings, VIPs, and corporate events.",
+      "Private car rental with driver in Hyderabad — AC sedans, Innova Crysta, luxury cars, and Tempo Travellers for family, office & events.",
     image: "/images/fleet-luxury.jpg",
     alt: "Chauffeur-driven luxury sedan parked at a heritage hotel portico",
     exploreHref: "/services/car-rentals",
-    tag: "Hourly, Daily & Event Fleet",
+    tag: "Car Rental with Driver",
     approxStartingFrom: "~₹1,600",
-    billingModel: "Chauffeur-Driven Event, Corporate & Multi-Vehicle Coordination",
+    billingModel: "Private Car Rental with Driver Hyderabad • Local, Outstation & Events",
     highlights: [
       "Showroom-condition Mercedes, BMW, Audi & Camry sedans for weddings & VIPs",
       "Coordinated multi-car, 17-seater Tempo & 27/45-seater bus fleets for guest shuttles",
@@ -814,6 +814,7 @@ export const pilgrimageTours: CardTourItem[] = [
   {
     slug: "yadagirigutta",
     title: "Yadagirigutta",
+    sightseeingTitle: "Yadagirigutta Tour Packages from Hyderabad",
     description: "Abode of Sri Lakshmi Narasimha Swamy on the sacred hill.",
     image: "/images/place-yadadri.jpg",
     duration: "Same-Day (8–10 Hrs)",
@@ -845,6 +846,7 @@ export const pilgrimageTours: CardTourItem[] = [
   {
     slug: "srisailam",
     title: "Srisailam",
+    sightseeingTitle: "Srisailam Tour Packages from Hyderabad",
     description: "Sacred Jyotirlinga & Shaktipeetha amid the Nallamala forests.",
     image: "/images/place-srisailam.jpg",
     duration: "1 Day or 2 Days / 1 Night",
@@ -1268,6 +1270,64 @@ export const pilgrimageTours: CardTourItem[] = [
       { vehicle: "Tempo Traveller", seats: "12–17", note: "Group circuit van", approxFare: "~₹24/km" },
     ],
   },
+  {
+    slug: "telangana-temple-tour-packages",
+    title: "Telangana Temples",
+    sightseeingTitle: "Telangana Temple Tour Packages from Hyderabad",
+    description:
+      "Curated 1-to-5 day Telangana temple tour packages covering Yadagirigutta, Srisailam, Basara, Vemulawada, Ramappa, Bhadrachalam & Wargal.",
+    overviewParagraph:
+      "Book dedicated AC family cabs and Tempo Travellers from Hyderabad for complete Telangana temple tour packages. Visit major shrines including Yadagirigutta Sri Lakshmi Narasimha Swamy Temple, Swarnagiri, Surendrapuri, Wargal Vidya Saraswati, Basara Gnana Saraswati, Vemulawada Raja Rajeshwara, Ramappa Temple, Bhadrachalam, and Srisailam Mallikarjuna Jyotirlinga with calm darshan wait time.",
+    image: "/images/temple-circuit.jpg",
+    duration: "1 to 5 Days Customizable",
+    distance: "140 – 1,100 km Round Trip",
+    approxStartingFrom: "~₹2,400",
+    stops: [
+      "Yadagirigutta, Swarnagiri & Surendrapuri",
+      "Basara Sri Gnana Saraswati & Vemulawada",
+      "Srisailam Jyotirlinga & Alampur Jogulamba",
+      "Warangal Thousand Pillar, Ramappa & Bhadrachalam",
+    ],
+    itinerary: [
+      "Morning doorstep cab pickup from your home, hotel, or RGIA Airport in Hyderabad.",
+      "Follow a relaxed circuit connecting your chosen Telangana temples with senior-friendly approach drops.",
+      "Chauffeur waits calmly through abhishekam, Aksharabhyasam, and special darshans with clean overnight retention for multi-day yatras.",
+      "Safe return drop directly to your doorstep in Hyderabad or Secunderabad.",
+    ],
+    inclusions: [
+      "Private AC cab & Telangana route-specialist driver",
+      "Doorstep pickup & drop across Hyderabad",
+      "Flexible darshan waiting time",
+      "24/7 booking & route support",
+    ],
+    notes: [
+      "Approximate 1-day starting package rate shown • Multi-day Telangana circuits tailored to shrines covered",
+      "Highway tolls, parking & state permits clarified transparently before confirmation",
+    ],
+    customFaqs: [
+      {
+        question: "Which temples are covered in Telangana temple tour packages from Hyderabad?",
+        answer:
+          "Popular Telangana temple circuits cover Yadagirigutta, Swarnagiri, Wargal Saraswati, Vemulawada, Kondagattu, Basara Saraswati, Ramappa Temple, Bhadrachalam, and Srisailam Mallikarjuna Swamy.",
+      },
+      {
+        question: "Can we customize 1-day, 2-day, or 4-day Telangana temple packages?",
+        answer:
+          "Yes! Every Telangana temple tour package is fully customizable for couples, families with elders, or group Tempo Travellers based on your dates and darshan slots.",
+      },
+      {
+        question: "Which cab is best for family Telangana temple tours?",
+        answer:
+          "Sedans (~₹2,400/day approx) suit up to 4 passengers, Ertiga MUVs (~₹3,200/day approx) suit 6 passengers, and Toyota Innova Crystas (~₹4,500/day approx) or 12–17 seater Tempo Travellers suit larger family pilgrimages.",
+      },
+    ],
+    vehicleOptions: [
+      { vehicle: "Sedan (Dzire / Etios)", seats: "Up to 4", note: "1–4 Day family circuit", approxFare: "~₹2,400 / day" },
+      { vehicle: "Ertiga MUV", seats: "6–7", note: "6-Seater family yatra", approxFare: "~₹3,200 / day" },
+      { vehicle: "Toyota Innova Crysta", seats: "6–7", note: "Senior-friendly plush SUV", approxFare: "~₹4,500 / day" },
+      { vehicle: "12–17 Seater Tempo Traveller", seats: "12–17", note: "Joint family temple tour", approxFare: "~₹5,500 / day" },
+    ],
+  },
 ];
 
 export const tourPackagesList: CardTourItem[] = [
@@ -1472,9 +1532,9 @@ export const tourPackagesList: CardTourItem[] = [
   {
     slug: "city-sightseeing",
     title: "City Sightseeing",
-    sightseeingTitle: "Hyderabad City Sightseeing Package",
+    sightseeingTitle: "Hyderabad Sightseeing Taxi & City Tour Package",
     description:
-      "8Hr/80Km & 12Hr/120Km Hyderabad heritage, Charminar, Golconda Fort & Birla Mandir tour.",
+      "8Hr/80Km & 12Hr/120Km Hyderabad sightseeing taxi covering Charminar, Golconda Fort, Birla Mandir & Hussain Sagar.",
     overviewParagraph:
       "Explore the Pearl City comfortably with our dedicated Hyderabad City Sightseeing cab package. Ideal for visiting families, weekend guests, and corporate travelers wanting relaxed private transport across Hyderabad's iconic heritage monuments, lakeside parks, and Old City bazaars.",
     image: "/images/place-hyderabad.jpg",
@@ -2049,6 +2109,58 @@ export const popularDestinations: DestinationRoute[] = [
       { vehicle: "Toyota Innova", seats: "7", note: "Comfortable highway SUV", approxFare: "~₹3,500 one-way", approxRoundTripPerKm: "~₹17 / Km" },
       { vehicle: "Toyota Innova Crysta", seats: "7", note: "Executive & senior-friendly ride", approxFare: "~₹3,900 one-way", approxRoundTripPerKm: "~₹19 / Km" },
       { vehicle: "Tempo Traveller", seats: "12", note: "Group Kondagattu + Vemulawada", approxFare: "~₹5,200 one-way", approxRoundTripPerKm: "~₹24 / Km" },
+    ],
+  },
+  {
+    slug: "basara",
+    name: "Basara Saraswati",
+    routeTitle: "Hyderabad to Basara Taxi",
+    region: "Telangana",
+    image: "/images/temple-circuit.jpg",
+    distance: "~210 km (One Way)",
+    travelTime: "4 – 4.5 Hours (NH44)",
+    tripModes: "One-Way • Same-Day Aksharabhyasam",
+    overviewParagraph:
+      "Book a private Hyderabad to Basara taxi for Sri Gnana Saraswati Temple darshan and early-morning Aksharabhyasam rituals along the Godavari banks. Clean AC Sedans, Ertiga MUVs, Innova Crystas, and Tempo Travellers with doorstep pickup across Hyderabad and calm temple waiting time.",
+    approxOneWay: "~₹2,750",
+    approxRoundTrip: "~₹5,000",
+    highlights: [
+      "Sri Gnana Saraswati Temple & Aksharabhyasam",
+      "Veda Vyasa Guha & Godavari River Ghat",
+      "Dichpally & Nizamabad En-Route Stops",
+    ],
+    vehicleOptions: [
+      { vehicle: "Sedan (Dzire / Etios)", seats: "Up to 4", note: "NH44 direct & Aksharabhyasam return", approxFare: "~₹2,750 one-way", approxRoundTripPerKm: "~₹12 / Km" },
+      { vehicle: "Ertiga MUV", seats: "6–7", note: "Family Basara temple trip", approxFare: "~₹3,500 one-way", approxRoundTripPerKm: "~₹15 / Km" },
+      { vehicle: "Toyota Innova", seats: "7", note: "Spacious family SUV", approxFare: "~₹4,000 one-way", approxRoundTripPerKm: "~₹17 / Km" },
+      { vehicle: "Toyota Innova Crysta", seats: "7", note: "Elder-friendly plush SUV", approxFare: "~₹4,500 one-way", approxRoundTripPerKm: "~₹19 / Km" },
+      { vehicle: "Tempo Traveller", seats: "12", note: "Group family Aksharabhyasam", approxFare: "~₹5,800 one-way", approxRoundTripPerKm: "~₹24 / Km" },
+    ],
+  },
+  {
+    slug: "ramappa-temple",
+    name: "Ramappa Temple",
+    routeTitle: "Hyderabad to Ramappa Temple Cab",
+    region: "Telangana",
+    image: "/images/place-warangal.jpg",
+    distance: "~215 km (One Way)",
+    travelTime: "4.5 Hours (via Warangal)",
+    tripModes: "One-Way • Weekend Heritage & Lake",
+    overviewParagraph:
+      "Travel comfortably with a dedicated Hyderabad to Ramappa Temple cab covering the UNESCO World Heritage Kakatiya Rudreshwara Temple, Ramappa Lake, Laknavaram Suspension Bridge, and optional Thousand Pillar Temple & Warangal Fort sightseeing in one smooth family road trip.",
+    approxOneWay: "~₹2,850",
+    approxRoundTrip: "~₹5,200",
+    highlights: [
+      "UNESCO Kakatiya Ramappa Temple",
+      "Laknavaram Suspension Bridge & Islands",
+      "Thousand Pillar & Warangal Fort En Route",
+    ],
+    vehicleOptions: [
+      { vehicle: "Sedan (Dzire / Etios)", seats: "Up to 4", note: "1-Day & weekend Ramappa heritage cab", approxFare: "~₹2,850 one-way", approxRoundTripPerKm: "~₹12 / Km" },
+      { vehicle: "Ertiga MUV", seats: "6–7", note: "Family Ramappa + Laknavaram trip", approxFare: "~₹3,600 one-way", approxRoundTripPerKm: "~₹15 / Km" },
+      { vehicle: "Toyota Innova", seats: "7", note: "Comfortable highway & forest SUV", approxFare: "~₹4,100 one-way", approxRoundTripPerKm: "~₹17 / Km" },
+      { vehicle: "Toyota Innova Crysta", seats: "7", note: "Executive Warangal + Ramappa SUV", approxFare: "~₹4,600 one-way", approxRoundTripPerKm: "~₹19 / Km" },
+      { vehicle: "Tempo Traveller", seats: "12", note: "Group heritage & nature trip", approxFare: "~₹6,000 one-way", approxRoundTripPerKm: "~₹24 / Km" },
     ],
   },
   {
@@ -2835,33 +2947,33 @@ export const galleryTiles: Array<{
 
 export const faqQuestions: Array<{ question: string; answer: string }> = [
   {
-    question: "How accurate are the cab fares shown on the website?",
+    question: "How does online cab booking work for 24-hour doorstep taxi service in Hyderabad?",
     answer:
-      "Every fare shown (~₹) is an approximate starting guide so you can plan your budget immediately. Final exact pricing depends on pickup zone, travel dates, tolls, parking, and permits, and is confirmed transparently on Call or WhatsApp before booking.",
+      "You can book a taxi in Hyderabad online in seconds via WhatsApp or Call (+91 63013 48083). Our 24-hour dispatch confirms your pickup time, private AC vehicle, driver details, and transparent approximate fare with doorstep pickup anywhere in Hyderabad and nearby towns.",
   },
   {
-    question: "What local hourly cab packages do you offer in Hyderabad & Yadadri?",
+    question: "What local taxi packages & private car rentals with driver do you offer in Hyderabad?",
     answer:
-      "We offer flexible 4 Hrs / 40 Km, 8 Hrs / 80 Km, and 12 Hrs / 120 Km local rental packages across Hatchbacks, Sedans, Ertiga MUVs, Innova Crystas, and Tempo Travellers.",
+      "We offer affordable 4 Hrs / 40 Km, 8 Hrs / 80 Km, and 12 Hrs / 120 Km local taxi services, Hyderabad sightseeing taxis, and private car rentals with driver across Hatchbacks, Sedans, Ertiga family cabs, Innova Crystas, luxury cars, and Tempo Travellers.",
+  },
+  {
+    question: "Do you provide one-way, round-trip & long-distance outstation cabs from Hyderabad?",
+    answer:
+      "Yes! We provide affordable one-way outstation taxis, round-trip family cabs, intercity taxi services, and multi-day outstation car rentals with driver from Hyderabad across Telangana, Andhra Pradesh, Karnataka, Maharashtra, and all over India.",
   },
   {
     question: "Do you offer 24/7 RGIA Shamshabad airport pickups & drops?",
     answer:
-      "Yes. Our Airport Express Desk tracks your flight arrival for punctual pickups from RGIA Arrivals straight to Yadagirigutta, Hyderabad city hotels, or outstation destinations.",
+      "Yes. Our Airport Express Desk tracks your flight arrival for punctual 24/7 pickups from RGIA Arrivals straight to Yadagirigutta, Hyderabad city hotels, Secunderabad, or outstation destinations.",
   },
   {
-    question: "Which Hyderabad and Telangana pickup areas do you cover?",
+    question: "Which Telangana temple tour packages and outstation routes from Hyderabad are popular?",
     answer:
-      "We dispatch cabs across Yadagirigutta, Bhuvanagiri, Uppal, LB Nagar, Secunderabad, Khairtabad, Jubilee Hills, Banjara Hills, Hitech City, Gachibowli, Kukatpally, Miyapur, and RGIA Shamshabad.",
+      "Our top bookings include Hyderabad to Yadagirigutta cabs, Hyderabad to Srisailam taxis & 2-day packages, Hyderabad to Tirupati cabs, Hyderabad to Vijayawada & Warangal cabs, Hyderabad to Basara Saraswati & Ramappa Temple cabs, and custom Telangana temple tour packages.",
   },
   {
-    question: "Are one-way intercity drops available?",
+    question: "How accurate are the cab fares shown and can I customize my trip?",
     answer:
-      "Yes! One-Way Taxi Services are available on popular routes including Hyderabad ⇄ Yadagirigutta, Vijayawada, Tirupati, Bangalore, Chennai, Pune, Visakhapatnam, and Shirdi.",
-  },
-  {
-    question: "Can I customize a temple tour or group package?",
-    answer:
-      "Yes. Every pilgrimage or family tour page shows stops, approximate starting fares, and vehicle options—just tap 'Confirm Quote on WhatsApp' or call us to finalize timings and exact pricing directly.",
+      "Every fare shown (~₹) is a transparent starting estimate so you can plan upfront. Final exact pricing—accounting for pickup zone, tolls, parking, and state permits—is confirmed on Call or WhatsApp before your cab departs.",
   },
 ];
