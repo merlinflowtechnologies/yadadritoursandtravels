@@ -189,7 +189,19 @@ async function FleetDetailContent({
                 />
               </div>
               {cab.galleryImages && cab.galleryImages.length > 1 && (
-                <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
+                <div
+                  className={`mt-3 grid grid-cols-3 gap-2 ${
+                    cab.galleryImages.length >= 6
+                      ? "sm:grid-cols-6"
+                      : cab.galleryImages.length === 5
+                        ? "sm:grid-cols-5"
+                        : cab.galleryImages.length === 4
+                          ? "sm:grid-cols-4"
+                          : cab.galleryImages.length === 3
+                            ? "sm:grid-cols-3"
+                            : "sm:grid-cols-2"
+                  }`}
+                >
                   {cab.galleryImages.map((photo) => (
                     <div
                       key={photo.src}

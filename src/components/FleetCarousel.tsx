@@ -241,7 +241,15 @@ export function FleetCarousel({
                   {hasMultiplePhotos && (
                     <div
                       className={`grid gap-1.5 border-b border-border bg-muted/40 px-3 py-2 ${
-                        photos.length >= 6 ? "grid-cols-6" : "grid-cols-5"
+                        photos.length >= 6
+                          ? "grid-cols-6"
+                          : photos.length === 5
+                            ? "grid-cols-5"
+                            : photos.length === 4
+                              ? "grid-cols-4"
+                              : photos.length === 3
+                                ? "grid-cols-3"
+                                : "grid-cols-2"
                       }`}
                     >
                       {photos.map((photo, photoIdx) => {
@@ -374,7 +382,7 @@ export function FleetCarousel({
                 href="/fleet"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition hover:text-gold"
               >
-                <span>Explore all 9 vehicle tiers</span>
+                <span>Explore all {fleetCategories.length} vehicles</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

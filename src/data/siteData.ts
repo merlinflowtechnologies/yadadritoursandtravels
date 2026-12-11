@@ -151,15 +151,14 @@ export const tripTypes = [
 
 export const vehiclePreferences = [
   "Any vehicle",
-  "Hatchbacks",
-  "Sedans (Dzire / Etios)",
-  "SUVs (Innova Crysta)",
-  "MUVs (Ertiga)",
-  "Premium Cars",
-  "Luxury Cars",
-  "Tempo Travellers",
-  "Mini Buses",
-  "Large Group Vehicles",
+  "Maruti Suzuki Vitara Brezza",
+  "Maruti Suzuki Swift",
+  "Maruti Suzuki Dzire",
+  "Maruti Suzuki Ertiga",
+  "Toyota Innova Crysta",
+  "Toyota Camry",
+  "Force Motors Urbania",
+  "Force Tempo Traveller (12–17 Seater)",
 ] as const;
 
 export interface ServiceRateRow {
@@ -195,8 +194,8 @@ export const servicesList: ServiceItem[] = [
     title: "Local Cab Services",
     description:
       "24/7 doorstep local taxi service in Hyderabad (4Hr/40Km, 8Hr/80Km, 12Hr/120Km) for affordable family errands, office travel & temple visits.",
-    image: "/images/fleet-hatchback.jpg",
-    alt: "Compact white hatchback parked along a city avenue for local cab rides",
+    image: "/images/fleet-brezza-threequarter.jpg",
+    alt: "Maruti Suzuki Vitara Brezza compact SUV parked for 24/7 local cab rides in Hyderabad",
     exploreHref: "/services/local-cab-services",
     tag: "24Hr Doorstep Taxi",
     approxStartingFrom: "~₹1,400",
@@ -230,10 +229,10 @@ export const servicesList: ServiceItem[] = [
       },
     ],
     relatedLinks: [
-      { label: "Hatchbacks", href: "/fleet/hatchbacks", sublabel: "Approx ~₹2,100 (8Hr)" },
-      { label: "Sedans (Dzire / Etios)", href: "/fleet/sedans", sublabel: "Approx ~₹2,400 (8Hr)" },
+      { label: "Vitara Brezza", href: "/fleet/hatchbacks", sublabel: "Approx ~₹2,100 (8Hr)" },
+      { label: "Maruti Suzuki Dzire", href: "/fleet/sedans", sublabel: "Approx ~₹2,400 (8Hr)" },
       { label: "Hyderabad City Sightseeing", href: "/packages/city-sightseeing", sublabel: "8Hr / 12Hr Loops" },
-      { label: "Full Fleet & Slabs", href: "/fleet", sublabel: "Compare all 9 tiers" },
+      { label: "Full Fleet & Slabs", href: "/fleet", sublabel: "Compare all 8 vehicles" },
     ],
   },
   {
@@ -241,8 +240,8 @@ export const servicesList: ServiceItem[] = [
     title: "Airport Pickup and Drop",
     description:
       "24/7 flight-tracked pickups and drops between RGIA Shamshabad, Hyderabad city, and Yadagirigutta.",
-    image: "/images/fleet-sedan.jpg",
-    alt: "Clean white sedan waiting outside airport terminal arrivals",
+    image: "/images/fleet-crysta-front.jpg",
+    alt: "Toyota Innova Crysta silver AC SUV ready for 24/7 RGIA Shamshabad airport pickups and drops",
     exploreHref: "/services/airport-pickup-and-drop",
     tag: "24/7 Flight-Tracked",
     approxStartingFrom: "~₹1,200",
@@ -278,8 +277,8 @@ export const servicesList: ServiceItem[] = [
     relatedLinks: [
       { label: "RGIA ⇄ Hyderabad City", href: "/destinations/hyderabad", sublabel: "Approx from ~₹1,200" },
       { label: "RGIA ⇄ Yadagirigutta", href: "/destinations/yadagirigutta", sublabel: "Direct Shrine Drop" },
-      { label: "Sedans (Spacious Boot)", href: "/fleet/sedans", sublabel: "2–3 Large Suitcases" },
-      { label: "SUVs (Innova Crysta)", href: "/fleet/suvs-innova-crysta", sublabel: "VIP Airport Comfort" },
+      { label: "Maruti Suzuki Dzire", href: "/fleet/sedans", sublabel: "2–3 Large Suitcases" },
+      { label: "Toyota Innova Crysta", href: "/fleet/suvs-innova-crysta", sublabel: "VIP Airport Comfort" },
     ],
   },
   {
@@ -287,8 +286,8 @@ export const servicesList: ServiceItem[] = [
     title: "Outstation Cab Services",
     description:
       "24/7 outstation cabs from Hyderabad for one-way, round-trip, and long-distance intercity car rentals with driver across India.",
-    image: "/images/fleet-innova.jpg",
-    alt: "Innova SUV on an outstation highway overlooking Deccan hills",
+    image: "/images/fleet-tempo-12seater.jpg",
+    alt: "12-Seater Force Tempo Traveller AC van ready for outstation family & group highway journeys",
     exploreHref: "/services/outstation-cab-services",
     tag: "Intercity & Highway Cabs",
     approxStartingFrom: "~₹11/km",
@@ -316,9 +315,9 @@ export const servicesList: ServiceItem[] = [
         detail: "Captain seats & plush ghat suspension for long family trips",
       },
       {
-        label: "Tempo Traveller / Mini Bus / Coach",
-        approxRate: "~₹24 – ₹48/km",
-        detail: "12–50 seater group outstation vehicles across South & Central India",
+        label: "Force Urbania / Tempo Traveller",
+        approxRate: "~₹24 – ₹28/km",
+        detail: "12–17 seater luxury & pushback group vans across South & Central India",
       },
     ],
     relatedLinks: [
@@ -333,8 +332,8 @@ export const servicesList: ServiceItem[] = [
     title: "One-Way Taxi Services",
     description:
       "Affordable one-way taxi in Hyderabad and one-way outstation intercity cabs — pay only for your drop distance.",
-    image: "/images/fleet-muv.jpg",
-    alt: "Spacious silver MPV on an open highway for one-way intercity drops",
+    image: "/images/fleet-brezza-side.jpg",
+    alt: "Maruti Suzuki Vitara Brezza pearl white side profile for one-way intercity and city drops",
     exploreHref: "/services/one-way-taxi-services",
     tag: "One-Way Outstation Drops",
     approxStartingFrom: "~₹1,200",
@@ -379,8 +378,8 @@ export const servicesList: ServiceItem[] = [
     title: "Round-Trip Taxi Services",
     description:
       "Dedicated round-trip taxi and family cab in Hyderabad with a courteous chauffeur waiting through your darshan or holiday.",
-    image: "/images/fleet-premium.jpg",
-    alt: "Executive sedan ready for comfortable family round-trip journeys",
+    image: "/images/fleet-crysta-cabin.jpg",
+    alt: "Toyota Innova Crysta black leatherette passenger cabin ready for round-trip family journeys",
     exploreHref: "/services/round-trip-taxi-services",
     tag: "Round-Trip Family Cabs",
     approxStartingFrom: "~₹2,000",
@@ -424,46 +423,46 @@ export const servicesList: ServiceItem[] = [
     slug: "car-rentals",
     title: "Car Rentals",
     description:
-      "Private car rental with driver in Hyderabad — AC sedans, Innova Crysta, luxury cars, and Tempo Travellers for family, office & events.",
-    image: "/images/fleet-luxury.jpg",
-    alt: "Chauffeur-driven luxury sedan parked at a heritage hotel portico",
+      "Private car rental with driver in Hyderabad — Vitara Brezza, Dzire sedans, Ertiga, Innova Crysta, Toyota Camry, Force Urbania & Tempo Travellers for family, office & events.",
+    image: "/images/fleet-urbania-rear.jpg",
+    alt: "Force Motors Urbania luxury tour van with Yadadri Tours & Travels branding for chauffeur-driven rentals",
     exploreHref: "/services/car-rentals",
     tag: "Car Rental with Driver",
     approxStartingFrom: "~₹1,600",
     billingModel: "Private Car Rental with Driver Hyderabad • Local, Outstation & Events",
     highlights: [
-      "Showroom-condition Mercedes, BMW, Audi & Camry sedans for weddings & VIPs",
-      "Coordinated multi-car, 17-seater Tempo & 27/45-seater bus fleets for guest shuttles",
+      "Executive Toyota Camry sedans, Innova Crysta & Force Urbania vans for VIPs & family events",
+      "Coordinated multi-car, Force Urbania & 12–17 seater Tempo fleets for guest shuttles",
       "Uniformed, courteous chauffeurs briefed on hotel, venue & corporate protocol",
       "Custom ribbon/floral wedding car preparation available on advance request",
     ],
     rateBreakdown: [
       {
-        label: "Executive Sedans (Dzire / Etios / City)",
+        label: "Executive Sedans (Dzire / Camry)",
         approxRate: "~₹1,600 – ₹5,200",
         detail: "4Hr / 8Hr corporate, guest & city chauffeur retention",
       },
       {
-        label: "Luxury Wedding Cars (Mercedes / BMW / Audi)",
-        approxRate: "~₹8,500 – ₹13,500",
-        detail: "Bridal entry, baraat, VIP protocol & reception slots",
+        label: "Innova Crysta & Ertiga Family SUVs",
+        approxRate: "~₹2,200 – ₹5,800",
+        detail: "VIP airport arrivals, family events & outstation retainers",
       },
       {
-        label: "12–17 Seater Tempo Travellers",
+        label: "Force Motors Urbania (12–17 Seater Luxury)",
+        approxRate: "~₹6,800 – ₹8,800",
+        detail: "Quilted reclining seats, roof AC & privacy curtains for VIP groups",
+      },
+      {
+        label: "12–17 Seater Force Tempo Travellers",
         approxRate: "~₹5,500 – ₹7,200",
-        detail: "Pushback seats & AC vents for family & corporate groups",
-      },
-      {
-        label: "27-Seater Mini Bus & 45-Seater Coach",
-        approxRate: "~₹7,800 – ₹12,500+",
-        detail: "Large guest shuttles, conferences & destination weddings",
+        detail: "Pushback seats & AC vents for family & corporate group shuttles",
       },
     ],
     relatedLinks: [
-      { label: "Premium Cars", href: "/fleet/premium-cars", sublabel: "Camry / City • ~₹5,200 (8Hr)" },
-      { label: "Luxury Cars", href: "/fleet/luxury-cars", sublabel: "Mercedes / BMW • ~₹8,500+" },
-      { label: "Tempo Travellers", href: "/fleet/tempo-travellers", sublabel: "12–17 Seats • ~₹5,500+" },
-      { label: "Mini Buses & Coaches", href: "/fleet/mini-buses", sublabel: "20–50 Seats • Events" },
+      { label: "Toyota Camry", href: "/fleet/premium-cars", sublabel: "Executive • ~₹5,200 (8Hr)" },
+      { label: "Toyota Innova Crysta", href: "/fleet/suvs-innova-crysta", sublabel: "7-Seater • ~₹4,500 (8Hr)" },
+      { label: "Force Motors Urbania", href: "/fleet/force-urbania", sublabel: "12–17 Seats • Group Luxury" },
+      { label: "Force Tempo Traveller", href: "/fleet/tempo-travellers", sublabel: "12–17 Seats • Outstation" },
     ],
   },
 ];
@@ -500,24 +499,24 @@ export interface FleetCategory {
 export const fleetCategories: FleetCategory[] = [
   {
     slug: "hatchbacks",
-    title: "Hatchbacks & Compact SUVs",
-    models: "Vitara Brezza / Swift / WagonR",
+    title: "Maruti Suzuki Vitara Brezza",
+    models: "Compact SUV • 5 Seater AC",
     description:
-      "Agile pearl-white Vitara Brezza compact SUV & city hatchbacks with quilted cabin seats and crisp AC.",
+      "Agile pearl-white Maruti Suzuki Vitara Brezza compact SUV with black quilted leatherette cabin and crisp AC.",
     seats: "Up to 4–5",
     luggage: "2–3 bags",
     acNote: "Full AC • Climate Control",
-    image: "/images/fleet-brezza-front.jpg",
+    image: "/images/fleet-brezza-threequarter.jpg",
     galleryImages: [
-      {
-        src: "/images/fleet-brezza-front.jpg",
-        alt: "Maruti Suzuki Vitara Brezza white front exterior view with projector headlamps",
-        label: "Front View",
-      },
       {
         src: "/images/fleet-brezza-threequarter.jpg",
         alt: "Maruti Suzuki Vitara Brezza pearl white 3/4 exterior angle with alloy wheels",
         label: "3/4 View",
+      },
+      {
+        src: "/images/fleet-brezza-front.jpg",
+        alt: "Maruti Suzuki Vitara Brezza white front exterior view with projector headlamps",
+        label: "Front View",
       },
       {
         src: "/images/fleet-brezza-side.jpg",
@@ -546,20 +545,86 @@ export const fleetCategories: FleetCategory[] = [
     ],
     highlights: [
       "Easy navigation through city traffic and narrow temple lanes",
-      "Economical fuel-efficient option for 1–3 passengers",
-      "Clean, sanitized cabin with chilled AC",
+      "High ground clearance compact SUV comfort for 1–4 passengers",
+      "Clean, sanitized cabin with black quilted seats & chilled AC",
     ],
-    idealFor: ["Hyderabad city errands", "Solo RGIA airport drops", "Short temple visits"],
+    idealFor: ["Hyderabad city errands", "RGIA airport drops", "Yadadri & Swarnagiri visits"],
+  },
+  {
+    slug: "swift-hatchback",
+    title: "Maruti Suzuki Swift",
+    models: "AC Hatchback • 4 Seater",
+    description:
+      "Economical pearl-white Maruti Suzuki Swift hatchback ideal for quick Hyderabad errands, solo drops, and budget trips.",
+    seats: "Up to 4",
+    luggage: "2 bags",
+    acNote: "Full AC • Compact Boot",
+    image: "/images/fleet-hatchback.jpg",
+    galleryImages: [
+      {
+        src: "/images/fleet-hatchback.jpg",
+        alt: "Maruti Suzuki Swift white hatchback front three-quarter view on city avenue",
+        label: "Front 3/4",
+      },
+      {
+        src: "/images/fleet-swift-side.jpg",
+        alt: "Maruti Suzuki Swift white hatchback side profile with alloy wheels",
+        label: "Side Profile",
+      },
+      {
+        src: "/images/fleet-swift-rear.jpg",
+        alt: "Maruti Suzuki Swift white hatchback rear three-quarter exterior view",
+        label: "Rear View",
+      },
+      {
+        src: "/images/fleet-swift-interior.jpg",
+        alt: "Maruti Suzuki Swift clean black dashboard, steering wheel, and front cabin",
+        label: "Cabin & Cockpit",
+      },
+    ],
+    approxLocal8hr: "~₹1,900",
+    approxOutstationPerKm: "~₹11/km",
+    availabilityNote: "Approx rates shown • Exact quote confirmed on booking",
+    rentalOptions: [
+      { label: "4 Hrs / 40 Km Local City Slab", approxFare: "~₹1,300" },
+      { label: "8 Hrs / 80 Km Local City Slab", approxFare: "~₹1,900" },
+      { label: "12 Hrs / 120 Km Full-Day Slab", approxFare: "~₹2,700" },
+      { label: "One-Way & Outstation Budget Trips", approxFare: "~₹11/km" },
+    ],
+    highlights: [
+      "Most affordable AC cab for 1–3 passengers in city traffic",
+      "Fuel-efficient pickup for hospital, office, and station runs",
+      "Sanitized dark cabin with crisp cooling",
+    ],
+    idealFor: ["Budget city rides", "Solo & couple airport transfers", "Daily office errands"],
   },
   {
     slug: "sedans",
-    title: "Sedans",
-    models: "Swift Dzire / Toyota Etios / Amaze",
-    description: "India's most trusted AC cab for airport transfers and smooth outstation trips.",
+    title: "Maruti Suzuki Dzire",
+    models: "AC Sedan • 4 Seater + Boot",
+    description:
+      "India's most trusted AC sedan (Dzire / Etios) for airport transfers, corporate rides, and smooth highway trips.",
     seats: "Up to 4",
     luggage: "2–3 bags",
     acNote: "Full AC • Spacious Boot",
     image: "/images/fleet-sedan.jpg",
+    galleryImages: [
+      {
+        src: "/images/fleet-sedan.jpg",
+        alt: "Maruti Suzuki Dzire white sedan waiting outside airport terminal arrivals",
+        label: "Airport Front 3/4",
+      },
+      {
+        src: "/images/fleet-dzire-side.jpg",
+        alt: "Maruti Suzuki Dzire white sedan side profile along airport pickup lane",
+        label: "Side Profile",
+      },
+      {
+        src: "/images/fleet-dzire-rear.jpg",
+        alt: "Maruti Suzuki Dzire white sedan rear three-quarter view showing spacious boot",
+        label: "Rear & Boot",
+      },
+    ],
     approxLocal8hr: "~₹2,400",
     approxOutstationPerKm: "~₹12/km",
     availabilityNote: "Approx rates shown • Exact quote confirmed on booking",
@@ -578,13 +643,31 @@ export const fleetCategories: FleetCategory[] = [
   },
   {
     slug: "muvs-ertiga",
-    title: "MUVs (Ertiga)",
-    models: "Maruti Suzuki Ertiga / XL6",
-    description: "Roomy 6-to-7 seater family MPV with dual-row AC and flexible luggage space.",
+    title: "Maruti Suzuki Ertiga",
+    models: "7-Seater Family MPV • Dual AC",
+    description:
+      "Roomy metallic silver Maruti Suzuki Ertiga 7-seater MPV with roof rails, dual-row AC, and flexible luggage space.",
     seats: "6–7",
     luggage: "3–4 bags",
-    acNote: "Dual-Zone AC • Roof Carrier",
+    acNote: "Dual-Zone AC • Roof Rails",
     image: "/images/fleet-muv.jpg",
+    galleryImages: [
+      {
+        src: "/images/fleet-muv.jpg",
+        alt: "Maruti Suzuki Ertiga silver 7-seater MPV front three-quarter view on highway",
+        label: "Front 3/4",
+      },
+      {
+        src: "/images/fleet-ertiga-rear.jpg",
+        alt: "Maruti Suzuki Ertiga silver MPV rear three-quarter highway view",
+        label: "Rear 3/4",
+      },
+      {
+        src: "/images/fleet-ertiga-cabin.jpg",
+        alt: "Maruti Suzuki Ertiga clean 3-row beige passenger cabin with roof AC vents",
+        label: "3-Row Cabin",
+      },
+    ],
     approxLocal8hr: "~₹3,200",
     approxOutstationPerKm: "~₹15/km",
     availabilityNote: "Approx rates shown • Exact quote confirmed on booking",
@@ -603,9 +686,10 @@ export const fleetCategories: FleetCategory[] = [
   },
   {
     slug: "suvs-innova-crysta",
-    title: "SUVs (Innova Crysta)",
-    models: "Toyota Innova / Innova Crysta",
-    description: "Plush highway king with black leatherette cabin, rear AC vents, and smooth Deccan ride refinement.",
+    title: "Toyota Innova Crysta",
+    models: "7-Seater Luxury MPV • Captain Seats",
+    description:
+      "Plush highway king with black leatherette cabin, rear AC vents, and smooth Deccan ride refinement.",
     seats: "6–7",
     luggage: "4–5 bags",
     acNote: "Dual-Zone Chilled AC • Captain Seats",
@@ -660,13 +744,36 @@ export const fleetCategories: FleetCategory[] = [
   },
   {
     slug: "premium-cars",
-    title: "Premium Cars",
-    models: "Toyota Camry / Honda City / Ciaz",
-    description: "Refined executive sedans for corporate guests, VIP delegations, and special trips.",
+    title: "Toyota Camry",
+    models: "Executive Luxury Sedan • 4 Seater",
+    description:
+      "Refined metallic silver Toyota Camry executive sedan for corporate guests, VIP delegations, and hotel transfers.",
     seats: "Up to 4",
     luggage: "3 bags",
     acNote: "Climate Control AC • Executive Trim",
     image: "/images/fleet-premium.jpg",
+    galleryImages: [
+      {
+        src: "/images/fleet-premium.jpg",
+        alt: "Toyota Camry silver executive sedan parked under luxury hotel portico",
+        label: "Front 3/4",
+      },
+      {
+        src: "/images/fleet-camry-rear.jpg",
+        alt: "Toyota Camry silver executive sedan rear three-quarter exterior view",
+        label: "Rear 3/4",
+      },
+      {
+        src: "/images/fleet-camry-cabin.jpg",
+        alt: "Toyota Camry executive rear passenger leatherette seating and AC vents",
+        label: "Executive Cabin",
+      },
+      {
+        src: "/images/fleet-camry-dashboard.jpg",
+        alt: "Toyota Camry driver cockpit, woodgrain trim, and infotainment console",
+        label: "Dashboard",
+      },
+    ],
     approxLocal8hr: "~₹5,200",
     approxOutstationPerKm: "~₹24/km",
     availabilityNote: "Approx rates shown • Exact quote confirmed on booking",
@@ -684,55 +791,25 @@ export const fleetCategories: FleetCategory[] = [
     idealFor: ["Corporate VIP guests", "Hotel-to-airport transfers", "Executive city itineraries"],
   },
   {
-    slug: "luxury-cars",
-    title: "Luxury Cars",
-    models: "Mercedes-Benz E-Class / BMW 5 Series / Audi",
-    description: "Prestige chauffeur-driven luxury sedans for weddings, VIP arrivals, and occasions.",
-    seats: "Up to 4",
-    luggage: "2–3 bags",
-    acNote: "Multi-Zone Climate AC • Leather Cabin",
-    image: "/images/fleet-luxury.jpg",
-    approxLocal8hr: "~₹10,500",
-    approxOutstationPerKm: "~₹60/km",
-    availabilityNote: "Approx rates shown • Exact quote confirmed on booking",
-    rentalOptions: [
-      { label: "Wedding & Reception Chauffeur Slots", approxFare: "~₹8,500+" },
-      { label: "8 Hrs / 80 Km VIP Protocol", approxFare: "~₹10,500" },
-      { label: "12 Hrs / 120 Km Event Retention", approxFare: "~₹13,500" },
-      { label: "Airport VIP Meet & Greet / Outstation", approxFare: "~₹60/km" },
-    ],
-    highlights: [
-      "Immaculate showroom condition for wedding baraats and VIP events",
-      "Experienced uniformed luxury chauffeur with punctual protocol",
-      "Custom floral ribbon arrangement on wedding request",
-    ],
-    idealFor: ["Weddings & Receptions", "VIP Airport Protocol", "Special Anniversaries"],
-  },
-  {
-    slug: "tempo-travellers",
-    title: "Tempo Travellers & Urbania",
-    models: "12–17 Seater Traveller / Force Urbania",
+    slug: "force-urbania",
+    title: "Force Motors Urbania",
+    models: "12–17 Seater Luxury Van • Reclining Seats",
     description:
-      "Wide-body Force Urbania & 12–17 seater AC Tempo Travellers with quilted reclining seats, roof vents, and curtains.",
+      "Metallic grey flagship Force Motors Urbania luxury group van with wide aisle, quilted reclining seats, roof AC, and curtains.",
     seats: "12–17",
-    luggage: "Roof Carrier + Rear Bay",
-    acNote: "Full Individual AC Vents",
-    image: "/images/fleet-tempo-12seater.jpg",
+    luggage: "Full Rear Luggage Bay",
+    acNote: "Individual Roof AC Vents • Curtains",
+    image: "/images/fleet-urbania-rear.jpg",
     galleryImages: [
-      {
-        src: "/images/fleet-tempo-12seater.jpg",
-        alt: "12-Seater AC Tempo Traveller group tour van with roof AC and luggage carrier",
-        label: "12-Seater Tempo",
-      },
-      {
-        src: "/images/fleet-urbania-front.jpg",
-        alt: "Force Motors Urbania metallic grey luxury van front exterior view",
-        label: "Urbania Front",
-      },
       {
         src: "/images/fleet-urbania-rear.jpg",
         alt: "Force Motors Urbania rear and side view with Yadadri Tours & Travels branding",
         label: "Side & Rear",
+      },
+      {
+        src: "/images/fleet-urbania-front.jpg",
+        alt: "Force Motors Urbania metallic grey luxury van front exterior view",
+        label: "Front Exterior",
       },
       {
         src: "/images/fleet-urbania-entry.jpg",
@@ -747,7 +824,50 @@ export const fleetCategories: FleetCategory[] = [
       {
         src: "/images/fleet-urbania-interior-seats.jpg",
         alt: "Force Motors Urbania quilted leatherette individual reclining seats and pleated curtains",
-        label: "Reclining Seats",
+        label: "Plush Seats",
+      },
+    ],
+    approxLocal8hr: "~₹6,800",
+    approxOutstationPerKm: "~₹28/km",
+    availabilityNote: "Approx rates shown • Exact quote confirmed on booking",
+    rentalOptions: [
+      { label: "8 Hrs / 80 Km Luxury Group Hire", approxFare: "~₹6,800" },
+      { label: "12 Hrs / 120 Km VIP Sightseeing Loop", approxFare: "~₹8,800" },
+      { label: "Multi-Day Family & Corporate Tours", approxFare: "~₹28/km" },
+      { label: "Wedding VIP Guest Shuttles", approxFare: "~₹6,800+" },
+    ],
+    highlights: [
+      "Monocoque luxury suspension with whisper-quiet cabin & quilted captain seats",
+      "Wide retractable footboard entry step ideal for senior citizens & VIP families",
+      "Individual overhead AC vents, pleated privacy curtains & parcel racks",
+    ],
+    idealFor: ["VIP Family Temple Yatras", "Corporate Offsites", "Luxury Wedding Shuttles"],
+  },
+  {
+    slug: "tempo-travellers",
+    title: "Force Tempo Traveller",
+    models: "12–17 Seater AC Pushback Group Van",
+    description:
+      "Reliable 12–17 seater AC Force Tempo Traveller with high-back pushback seats, curtains, and roof carrier for yatras.",
+    seats: "12–17",
+    luggage: "Roof Carrier + Rear Bay",
+    acNote: "Full Individual AC Vents",
+    image: "/images/fleet-tempo-12seater.jpg",
+    galleryImages: [
+      {
+        src: "/images/fleet-tempo-12seater.jpg",
+        alt: "12-Seater AC Force Tempo Traveller group tour van exterior side view",
+        label: "12-Seater Exterior",
+      },
+      {
+        src: "/images/fleet-tempo.jpg",
+        alt: "Force Tempo Traveller cruising along scenic South Indian ghat highway",
+        label: "Highway Duty",
+      },
+      {
+        src: "/images/fleet-tempo-interior.jpg",
+        alt: "Force Tempo Traveller 12-seater cabin aisle with pushback seats and curtains",
+        label: "Passenger Cabin",
       },
     ],
     approxLocal8hr: "~₹5,500",
@@ -765,56 +885,6 @@ export const fleetCategories: FleetCategory[] = [
       "Sound system & panoramic windows for scenic group travel",
     ],
     idealFor: ["Joint Family Temple Yatras", "Corporate Outings", "Wedding Guest Shuttles"],
-  },
-  {
-    slug: "mini-buses",
-    title: "Mini Buses",
-    models: "20 / 27 Seater AC Executive Mini Bus",
-    description: "Comfortable group transport for larger family functions, school trips, and yatras.",
-    seats: "20–27",
-    luggage: "Large Side & Rear Hold",
-    acNote: "Ducted Overhead AC",
-    image: "/images/fleet-minibus.jpg",
-    approxLocal8hr: "~₹7,800",
-    approxOutstationPerKm: "~₹34/km",
-    availabilityNote: "Approx rates shown • Exact quote confirmed on booking",
-    rentalOptions: [
-      { label: "Local Event & Wedding Shuttle Slots", approxFare: "~₹6,800+" },
-      { label: "8 Hrs / 80 Km Group Rentals", approxFare: "~₹7,800" },
-      { label: "Outstation Multi-Day Group Tours", approxFare: "~₹34/km" },
-      { label: "Pilgrimage Samiti Group Bookings", approxFare: "~₹34/km" },
-    ],
-    highlights: [
-      "Smooth air suspension and wide panoramic tour windows",
-      "Ideal for 20–27 passengers traveling together in one vehicle",
-      "Ample under-floor & rear luggage storage",
-    ],
-    idealFor: ["Wedding Barat & Guest Transfers", "College & Office Tours", "Group Pilgrimages"],
-  },
-  {
-    slug: "large-group-coaches",
-    title: "Large Group Vehicles",
-    models: "35 / 45 / 50 Seater Volvo & Luxury Coach",
-    description: "Full-size highway coaches for mega events, destination weddings, and group tours.",
-    seats: "35–50",
-    luggage: "Full Belly Luggage Bay",
-    acNote: "Centralized Luxury Coach AC",
-    image: "/images/fleet-coach.jpg",
-    approxLocal8hr: "~₹12,500",
-    approxOutstationPerKm: "~₹48/km",
-    availabilityNote: "Approx rates shown • Exact quote confirmed on booking",
-    rentalOptions: [
-      { label: "Destination Wedding Logistics", approxFare: "~₹12,500+" },
-      { label: "Corporate Conference Fleet (8Hr)", approxFare: "~₹12,500" },
-      { label: "Inter-State Pilgrimage Coaches", approxFare: "~₹48/km" },
-      { label: "Multi-Bus Group Coordination", approxFare: "~₹48/km" },
-    ],
-    highlights: [
-      "Pushback seats, PA mic system, and climate-controlled cabin",
-      "Experienced highway coach crew for inter-state group circuits",
-      "Dedicated fleet coordinator assigned for multi-bus events",
-    ],
-    idealFor: ["Destination Weddings", "Large Temple Samitis", "Corporate Conferences"],
   },
 ];
 
@@ -1607,7 +1677,7 @@ export const tourPackagesList: CardTourItem[] = [
     slug: "group-tours",
     title: "Group Tours",
     description: "12–50 seater Tempo Travellers, Mini Buses & Coaches for family & office groups.",
-    image: "/images/fleet-tempo.jpg",
+    image: "/images/fleet-urbania-interior-seats.jpg",
     duration: "1 to 7 Days",
     distance: "Local & Outstation",
     approxStartingFrom: "~₹5,500",
@@ -1742,7 +1812,7 @@ export const tourPackagesList: CardTourItem[] = [
     slug: "customized-tours",
     title: "Customized Tours",
     description: "8Hr local rentals, multi-city business tours, or bespoke family itineraries.",
-    image: "/images/fleet-muv.jpg",
+    image: "/images/fleet-brezza-interior.jpg",
     duration: "Flexible (4 Hrs to 10 Days)",
     distance: "Tailored to Your Plan",
     approxStartingFrom: "~₹1,600",
@@ -1752,7 +1822,7 @@ export const tourPackagesList: CardTourItem[] = [
       "Review approximate slab or per-km tariffs and confirm final quote with our dispatch team.",
       "Confirm quickly with dedicated 24/7 trip support.",
     ],
-    inclusions: ["Choice of 9 vehicle categories", "Flexible start times", "24/7 WhatsApp & Phone help"],
+    inclusions: ["Choice of 8 vehicle models", "Flexible start times", "24/7 WhatsApp & Phone help"],
     notes: [
       "Approximate starting tariff shown • Every itinerary, stop & fare tailored around your trip",
       "Direct discussion with our booking desk before confirmation",
@@ -2824,9 +2894,9 @@ export const whyChooseUsItems = [
       "Check clear approximate starting tariffs online, then confirm your final custom quote directly with our desk.",
   },
   {
-    title: "9 Sanitized Vehicle Tiers",
+    title: "8 Sanitized Vehicles",
     description:
-      "From economical Dzire sedans and Innova Crystas to 17-seater Tempo Travellers and 45-seater coaches.",
+      "From Vitara Brezza, Swift, Dzire, and Ertiga to Innova Crysta, Toyota Camry, Force Urbania, and Force Tempo Travellers.",
   },
   {
     title: "Experienced Route Chauffeurs",
@@ -3189,3 +3259,331 @@ export const faqQuestions: Array<{ question: string; answer: string }> = [
       "Every fare shown (~₹) is a transparent starting estimate so you can plan upfront. Final exact pricing—accounting for pickup zone, tolls, parking, and state permits—is confirmed on Call or WhatsApp before your cab departs.",
   },
 ];
+
+export interface LocationRecommendation {
+  value: string;
+  label: string;
+  sublabel?: string;
+  category: string;
+  meta?: string;
+  tripModeHint?: "One Way" | "Round Trip" | "Multi-Day Trip";
+}
+
+export const pickupLocationRecommendations: LocationRecommendation[] = [
+  {
+    value: "RGIA Airport (Shamshabad) — Arrivals",
+    label: "RGIA Airport (Shamshabad)",
+    sublabel: "24/7 Flight-tracked arrivals & departures",
+    category: "Airports & Transit Hubs",
+  },
+  {
+    value: "Secunderabad Railway Station",
+    label: "Secunderabad Railway Station",
+    sublabel: "Platform 1 / Bhoiguda Gate pickup",
+    category: "Airports & Transit Hubs",
+  },
+  {
+    value: "Kacheguda Railway Station",
+    label: "Kacheguda Railway Station",
+    sublabel: "Main Entrance pickup zone",
+    category: "Airports & Transit Hubs",
+  },
+  {
+    value: "Hyderabad Deccan (Nampally) Railway Station",
+    label: "Nampally Railway Station",
+    sublabel: "Hyderabad Deccan main gate",
+    category: "Airports & Transit Hubs",
+  },
+  {
+    value: "MGBS Bus Station (Imlibun)",
+    label: "MGBS Bus Station (Imlibun)",
+    sublabel: "Mahatma Gandhi Bus Stand",
+    category: "Airports & Transit Hubs",
+  },
+  {
+    value: "JBS Bus Station (Parade Ground)",
+    label: "JBS Bus Station (Secunderabad)",
+    sublabel: "Jubilee Bus Station hub",
+    category: "Airports & Transit Hubs",
+  },
+  ...hyderabadPickupAreas
+    .filter((area) => area !== "RGIA Airport (Shamshabad)")
+    .map((area) => ({
+      value:
+        area === "Yadagirigutta"
+          ? "Yadagirigutta, Telangana"
+          : `${area}, Hyderabad`,
+      label: area,
+      sublabel:
+        area === "Yadagirigutta"
+          ? "Temple Hill Main Approach"
+          : "15–30 min doorstep pickup",
+      category: "Hyderabad & Yadadri Pickup Zones",
+    })),
+  {
+    value: "Kondapur, Hyderabad",
+    label: "Kondapur",
+    sublabel: "15–30 min doorstep pickup",
+    category: "Hyderabad & Yadadri Pickup Zones",
+  },
+  {
+    value: "Begumpet, Hyderabad",
+    label: "Begumpet",
+    sublabel: "15–30 min doorstep pickup",
+    category: "Hyderabad & Yadadri Pickup Zones",
+  },
+  {
+    value: "Financial District, Gachibowli",
+    label: "Financial District",
+    sublabel: "IT & corporate pickup zone",
+    category: "Hyderabad & Yadadri Pickup Zones",
+  },
+];
+
+export const localDropRecommendations: LocationRecommendation[] = [
+  {
+    value: "RGIA Airport (Shamshabad)",
+    label: "RGIA Airport (Shamshabad)",
+    sublabel: "Departures / Terminal drop",
+    category: "Airports & Stations",
+  },
+  {
+    value: "Secunderabad Railway Station",
+    label: "Secunderabad Railway Station",
+    sublabel: "Station drop-off",
+    category: "Airports & Stations",
+  },
+  {
+    value: "Kacheguda Railway Station",
+    label: "Kacheguda Railway Station",
+    sublabel: "Station drop-off",
+    category: "Airports & Stations",
+  },
+  {
+    value: "Hitech City / Cyber Towers, Hyderabad",
+    label: "Hitech City / Cyber Towers",
+    sublabel: "IT corridor & Mindspace",
+    category: "IT Hubs & City Zones",
+  },
+  {
+    value: "Gachibowli / Financial District, Hyderabad",
+    label: "Gachibowli / Financial District",
+    sublabel: "Corporate campuses & ISB",
+    category: "IT Hubs & City Zones",
+  },
+  {
+    value: "Banjara Hills / Jubilee Hills, Hyderabad",
+    label: "Banjara Hills & Jubilee Hills",
+    sublabel: "Hotels, dining & hospitals",
+    category: "IT Hubs & City Zones",
+  },
+  {
+    value: "Charminar & Laad Bazaar, Hyderabad",
+    label: "Charminar & Old City",
+    sublabel: "Heritage & market district",
+    category: "Landmarks & Malls",
+  },
+  {
+    value: "Golconda Fort, Hyderabad",
+    label: "Golconda Fort",
+    sublabel: "Historic monument",
+    category: "Landmarks & Malls",
+  },
+  {
+    value: "Ramoji Film City, Hyderabad",
+    label: "Ramoji Film City",
+    sublabel: "NH65 Studio Complex",
+    category: "Landmarks & Malls",
+  },
+  {
+    value: "Yadagirigutta Temple, Telangana",
+    label: "Yadagirigutta Temple",
+    sublabel: "Hilltop Sri Lakshmi Narasimha Swamy",
+    category: "Landmarks & Malls",
+  },
+  {
+    value: "Birla Mandir & Tank Bund, Hyderabad",
+    label: "Birla Mandir & Tank Bund",
+    sublabel: "Hussain Sagar lakefront",
+    category: "Landmarks & Malls",
+  },
+  {
+    value: "AIG Hospitals, Gachibowli",
+    label: "AIG Hospitals, Gachibowli",
+    sublabel: "Medical & hospital drop",
+    category: "Hospitals & Shopping",
+  },
+  {
+    value: "Apollo Hospital, Jubilee Hills",
+    label: "Apollo Hospital, Jubilee Hills",
+    sublabel: "Medical & hospital drop",
+    category: "Hospitals & Shopping",
+  },
+  {
+    value: "Sarath City Capital Mall, Kondapur",
+    label: "Sarath City Capital Mall",
+    sublabel: "Kondapur shopping & dining",
+    category: "Hospitals & Shopping",
+  },
+  {
+    value: "Inorbit Mall, Madhapur",
+    label: "Inorbit Mall, Madhapur",
+    sublabel: "Cyberabad shopping hub",
+    category: "Hospitals & Shopping",
+  },
+];
+
+export const airportLocationRecommendations: LocationRecommendation[] = [
+  {
+    value: "RGIA Airport (Shamshabad) — Domestic Departures",
+    label: "RGIA — Domestic Departures",
+    sublabel: "Shamshabad Terminal Drop",
+    category: "RGIA Airport Zones",
+  },
+  {
+    value: "RGIA Airport (Shamshabad) — International Departures",
+    label: "RGIA — International Departures",
+    sublabel: "Shamshabad Terminal Drop",
+    category: "RGIA Airport Zones",
+  },
+  {
+    value: "RGIA Airport (Shamshabad) — Domestic Arrivals",
+    label: "RGIA — Domestic Arrivals",
+    sublabel: "Flight-tracked Meet & Greet",
+    category: "RGIA Airport Zones",
+  },
+  {
+    value: "RGIA Airport (Shamshabad) — International Arrivals",
+    label: "RGIA — International Arrivals",
+    sublabel: "Flight-tracked Meet & Greet",
+    category: "RGIA Airport Zones",
+  },
+  {
+    value: "RGIA Aero Plaza / Novotel Shamshabad",
+    label: "RGIA Aero Plaza / Novotel",
+    sublabel: "Airport hotel & business zone",
+    category: "RGIA Airport Zones",
+  },
+  ...hyderabadPickupAreas
+    .filter((area) => area !== "RGIA Airport (Shamshabad)")
+    .map((area) => ({
+      value:
+        area === "Yadagirigutta"
+          ? "Yadagirigutta, Telangana"
+          : `${area}, Hyderabad`,
+      label: area,
+      sublabel: "Direct express highway transfer",
+      category: "City & Yadadri Destinations",
+    })),
+];
+
+export const hourlyZoneRecommendations: LocationRecommendation[] = [
+  {
+    value: "City Sightseeing Loop (Charminar, Golconda, Birla Mandir)",
+    label: "Hyderabad City Sightseeing Loop",
+    sublabel: "Charminar • Golconda Fort • Birla Mandir",
+    category: "Popular Hourly Plans",
+  },
+  {
+    value: "IT Corridor & Business Meetings (Hitech City, Gachibowli)",
+    label: "IT Corridor & Business Meetings",
+    sublabel: "Hitech City • Gachibowli • Financial District",
+    category: "Popular Hourly Plans",
+  },
+  {
+    value: "Shopping & Family Errands (Banjara Hills, Jubilee Hills)",
+    label: "Shopping & Family Errands",
+    sublabel: "Banjara Hills • Jubilee Hills • Panjagutta",
+    category: "Popular Hourly Plans",
+  },
+  {
+    value: "Yadagirigutta & Swarnagiri Half-Day Temple Loop",
+    label: "Yadagirigutta + Swarnagiri Loop",
+    sublabel: "8–12 Hr temple visit plan",
+    category: "Popular Hourly Plans",
+  },
+  {
+    value: "Secunderabad, Uppal & LB Nagar Multi-Stop Errands",
+    label: "East Hyderabad & Secunderabad Loop",
+    sublabel: "Uppal • LB Nagar • Secunderabad",
+    category: "Popular Hourly Plans",
+  },
+];
+
+export const outstationDropRecommendations: LocationRecommendation[] =
+  popularDestinations
+    .filter((d) => d.slug !== "hyderabad")
+    .map((d) => ({
+      value: d.name,
+      label: d.name,
+      sublabel: `${d.distance} • ${d.travelTime}`,
+      category: d.region,
+      meta: d.approxOneWay || d.approxRoundTrip,
+    }));
+
+const SAME_DAY_PILGRIMAGE_SLUGS = new Set([
+  "yadagirigutta",
+  "swarnagiri",
+  "surendrapuri",
+]);
+
+export const pilgrimageDropRecommendations: LocationRecommendation[] =
+  pilgrimageTours.map((p) => ({
+    value: p.title,
+    label: p.title,
+    sublabel: `${p.duration} • ${p.distance}`,
+    category: SAME_DAY_PILGRIMAGE_SLUGS.has(p.slug)
+      ? "Same-Day Telangana Shrines"
+      : "Multi-Day & Jyotirlinga Yatras",
+    meta: p.approxStartingFrom,
+    tripModeHint: SAME_DAY_PILGRIMAGE_SLUGS.has(p.slug)
+      ? "Round Trip"
+      : "Multi-Day Trip",
+  }));
+
+const MULTI_DAY_PACKAGE_SLUGS = new Set([
+  "spiritual-temple-circuit",
+  "weekend-getaways",
+  "holiday-packages",
+  "group-tours",
+  "nature-hill-stations",
+]);
+
+export const tourPackageRecommendations: LocationRecommendation[] = [
+  ...tourPackagesList,
+  ...hyderabadSightseeingSpecificPackages,
+].map((p) => ({
+  value: p.sightseeingTitle || p.title,
+  label: p.title,
+  sublabel: `${p.duration} • ${p.stops.slice(0, 2).join(" • ")}`,
+  category: MULTI_DAY_PACKAGE_SLUGS.has(p.slug)
+    ? "Multi-Day & Group Packages"
+    : "1-Day & Sightseeing Packages",
+  meta: p.approxStartingFrom,
+  tripModeHint: MULTI_DAY_PACKAGE_SLUGS.has(p.slug)
+    ? "Multi-Day Trip"
+    : "Round Trip",
+}));
+
+export const airportTerminals = [
+  "Domestic Terminal",
+  "International Terminal",
+  "GMR Aero Plaza",
+] as const;
+
+export const darshanTimeSlots = [
+  "Early Morning (4–7 AM)",
+  "Morning (7–11 AM)",
+  "Afternoon (12–4 PM)",
+  "Evening Aarti (5–8 PM)",
+  "Flexible",
+] as const;
+
+export const hourlyPurposeChips = [
+  "City Sightseeing",
+  "Shopping & Malls",
+  "Office Meetings",
+  "Hospital Visits",
+  "Ramoji / Outskirts",
+  "Local Temples",
+] as const;
