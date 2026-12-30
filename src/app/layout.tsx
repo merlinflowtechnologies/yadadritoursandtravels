@@ -8,7 +8,13 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { FloatingContactButtons } from "@/components/FloatingContactButtons";
 import { RoadScrollProgress } from "@/components/RoadScrollProgress";
 import { JsonLd } from "@/components/JsonLd";
-import { DEFAULT_OG_IMAGE, seoConfig } from "@/lib/seoConfig";
+import {
+  CANONICAL_HOST,
+  DEFAULT_OG_IMAGE,
+  ORG_ID,
+  SITE_URL,
+  seoConfig,
+} from "@/lib/seoConfig";
 
 const cormorant = localFont({
   src: [
@@ -66,7 +72,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yadadritoursandtravels.com"),
+  metadataBase: new URL(SITE_URL),
+  applicationName: siteInfo.fullBrand,
   title: {
     default: `${siteInfo.fullBrand} – 24/7 Taxi Services in Hyderabad, Outstation Cabs & Telangana Temple Tours`,
     template: `%s | ${siteInfo.fullBrand}`,
@@ -114,8 +121,9 @@ export const metadata: Metadata = {
     "Innova Crysta rental Hyderabad",
     "Tempo Traveller hire Hyderabad",
   ],
-  alternates: {
-    canonical: "/",
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "48x48" }],
+    shortcut: "/favicon.ico",
   },
   ...(seoConfig.googleSiteVerification
     ? { verification: { google: seoConfig.googleSiteVerification } }
@@ -123,7 +131,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://yadadritoursandtravels.com",
+    url: `${SITE_URL}/`,
     siteName: siteInfo.fullBrand,
     title: `${siteInfo.fullBrand} – ${siteInfo.tagline}`,
     description:
@@ -153,13 +161,24 @@ export const metadata: Metadata = {
 const travelAgencyJsonLd = {
   "@context": "https://schema.org",
   "@type": ["TravelAgency", "LocalBusiness"],
+  "@id": ORG_ID,
   additionalType: "https://schema.org/TaxiService",
   name: siteInfo.fullBrand,
+  alternateName: [CANONICAL_HOST, "YadadriToursAndTravels.com"],
   description:
     "24/7 cab service in Hyderabad, Secunderabad, Uppal, LB Nagar, RGIA Shamshabad Airport, Yadagirigutta & nearby Telangana hubs. Local hourly rentals, Innova Crystas, Tempo Travellers, 28+ outstation corridors, and All-India pilgrimage yatras.",
-  url: "https://yadadritoursandtravels.com",
-  logo: "https://yadadritoursandtravels.com/images/logo.png",
-  image: "https://yadadritoursandtravels.com/images/place-yadadri.jpg",
+  url: `${SITE_URL}/`,
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE_URL}/images/logo.png`,
+    width: 876,
+    height: 464,
+  },
+  image: [
+    `${SITE_URL}/images/place-yadadri.jpg`,
+    `${SITE_URL}/images/hero-yadadri.jpg`,
+    `${SITE_URL}/images/fleet-crysta-sunset.jpg`,
+  ],
   telephone: "+91-63013-48083",
   email: siteInfo.email,
   priceRange: "₹₹",
@@ -171,6 +190,19 @@ const travelAgencyJsonLd = {
     postalCode: "508115",
     addressCountry: "IN",
   },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 17.5886,
+    longitude: 78.9438,
+  },
+  ...(seoConfig.googleMapsUrl ? { hasMap: seoConfig.googleMapsUrl } : {}),
+  knowsAbout: [
+    "24/7 Hyderabad Taxi Service",
+    "Yadagirigutta Temple Tour Packages",
+    "RGIA Shamshabad Airport Cab Pickup and Drop",
+    "Outstation Cabs and One-Way Drops",
+    "Innova Crysta and Tempo Traveller Rentals",
+  ],
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+91-63013-48083",

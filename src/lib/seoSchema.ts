@@ -1,6 +1,4 @@
-import { siteInfo } from "@/data/siteData";
-
-const BASE_URL = "https://yadadritoursandtravels.com";
+import { ORG_ID, SITE_URL, WEBSITE_ID } from "@/lib/seoConfig";
 
 interface DetailSchemaInput {
   pagePath: string;
@@ -15,8 +13,8 @@ interface DetailSchemaInput {
 }
 
 /**
- * Builds a unified Schema.org JSON-LD graph (`BreadcrumbList`, `Service`, `FAQPage`)
- * for every destination, package, service, and fleet detail page.
+ * Builds a unified Schema.org JSON-LD graph (`WebPage`, `BreadcrumbList`, `Service`, `FAQPage`)
+ * linked to the canonical organization and website nodes for every detail page.
  */
 export function buildDetailPageJsonLd({
   pagePath,
@@ -29,29 +27,45 @@ export function buildDetailPageJsonLd({
   areaServed,
   faqs,
 }: DetailSchemaInput): Record<string, unknown> {
+  const pageUrl = `${SITE_URL}${pagePath}`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: itemName,
+        description,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": ORG_ID },
+        breadcrumb: { "@id": breadcrumbId },
+        primaryImageOfPage: `${SITE_URL}${imagePath}`,
+        inLanguage: "en-IN",
+      },
+      {
         "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
         itemListElement: [
           {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: `${BASE_URL}/`,
+            item: `${SITE_URL}/`,
           },
           {
             "@type": "ListItem",
             position: 2,
             name: sectionLabel,
-            item: `${BASE_URL}${sectionPath}`,
+            item: `${SITE_URL}${sectionPath}`,
           },
           {
             "@type": "ListItem",
             position: 3,
             name: itemName,
-            item: `${BASE_URL}${pagePath}`,
+            item: pageUrl,
           },
         ],
       },
@@ -60,14 +74,9 @@ export function buildDetailPageJsonLd({
         name: itemName,
         serviceType,
         description,
-        url: `${BASE_URL}${pagePath}`,
-        image: `${BASE_URL}${imagePath}`,
-        provider: {
-          "@type": ["TravelAgency", "LocalBusiness"],
-          name: siteInfo.fullBrand,
-          telephone: "+91-63013-48083",
-          url: BASE_URL,
-        },
+        url: pageUrl,
+        image: `${SITE_URL}${imagePath}`,
+        provider: { "@id": ORG_ID },
         areaServed: areaServed.map((place) => ({
           "@type": "Place",
           name: place,
@@ -104,38 +113,47 @@ export function buildCollectionPageJsonLd({
   description,
   items,
 }: CollectionSchemaInput): Record<string, unknown> {
+  const pageUrl = `${SITE_URL}${pagePath}`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
         itemListElement: [
           {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: `${BASE_URL}/`,
+            item: `${SITE_URL}/`,
           },
           {
             "@type": "ListItem",
             position: 2,
             name: pageName,
-            item: `${BASE_URL}${pagePath}`,
+            item: pageUrl,
           },
         ],
       },
       {
         "@type": "CollectionPage",
+        "@id": `${pageUrl}#webpage`,
         name: pageName,
         description,
-        url: `${BASE_URL}${pagePath}`,
+        url: pageUrl,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": ORG_ID },
+        breadcrumb: { "@id": breadcrumbId },
+        inLanguage: "en-IN",
         mainEntity: {
           "@type": "ItemList",
           itemListElement: items.map((item, idx) => ({
             "@type": "ListItem",
             position: idx + 1,
             name: item.name,
-            url: `${BASE_URL}${item.path}`,
+            url: `${SITE_URL}${item.path}`,
           })),
         },
       },
@@ -144,32 +162,49 @@ export function buildCollectionPageJsonLd({
 }
 
 /**
- * Builds `BreadcrumbList` (and optional `FAQPage`) JSON-LD for top-level pages.
+ * Builds `WebPage` + `BreadcrumbList` (and optional `FAQPage`) JSON-LD for top-level pages.
  */
 export function buildPageJsonLd({
   pagePath,
   pageName,
+  description,
   faqs,
 }: {
   pagePath: string;
   pageName: string;
+  description?: string;
   faqs?: Array<{ question: string; answer: string }>;
 }): Record<string, unknown> {
+  const pageUrl = `${SITE_URL}${pagePath}`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+
   const graph: Array<Record<string, unknown>> = [
     {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: pageName,
+      ...(description ? { description } : {}),
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": ORG_ID },
+      breadcrumb: { "@id": breadcrumbId },
+      inLanguage: "en-IN",
+    },
+    {
       "@type": "BreadcrumbList",
+      "@id": breadcrumbId,
       itemListElement: [
         {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: `${BASE_URL}/`,
+          item: `${SITE_URL}/`,
         },
         {
           "@type": "ListItem",
           position: 2,
           name: pageName,
-          item: `${BASE_URL}${pagePath}`,
+          item: pageUrl,
         },
       ],
     },

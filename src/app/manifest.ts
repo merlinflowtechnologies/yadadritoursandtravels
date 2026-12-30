@@ -3,6 +3,7 @@ import { siteInfo } from "@/data/siteData";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
+    id: "/",
     name: `${siteInfo.fullBrand} – ${siteInfo.tagline}`,
     short_name: siteInfo.fullBrand,
     description:
@@ -11,5 +12,12 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#fcf8f0",
     theme_color: "#18233c",
+    icons: [
+      {
+        src: "/favicon.ico",
+        sizes: "48x48",
+        type: "image/x-icon",
+      },
+    ],
   };
 }

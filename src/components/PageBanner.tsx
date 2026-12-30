@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { JsonLd } from "./JsonLd";
 import { MotionPreset, PageMotion } from "./PageMotion";
 
 export function PageBanner({
   eyebrow,
   title,
   description,
-  pagePath,
   pageLabel,
   motionPreset = "reveal3d",
 }: {
@@ -17,31 +15,8 @@ export function PageBanner({
   pageLabel?: string;
   motionPreset?: MotionPreset;
 }) {
-  const breadcrumbJsonLd =
-    pagePath && pageLabel
-      ? {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: "https://yadadritoursandtravels.com/",
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: pageLabel,
-              item: `https://yadadritoursandtravels.com${pagePath}`,
-            },
-          ],
-        }
-      : null;
-
   return (
     <section className="bg-gradient-navy pb-12 pt-28 text-navy-foreground sm:pt-32 md:pb-18 md:pt-40">
-      {breadcrumbJsonLd && <JsonLd data={breadcrumbJsonLd} />}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <PageMotion preset={motionPreset}>
           {pageLabel && (

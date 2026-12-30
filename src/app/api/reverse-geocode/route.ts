@@ -1,3 +1,5 @@
+import { SITE_URL } from "@/lib/seoConfig";
+
 interface NominatimAddress {
   road?: string;
   neighbourhood?: string;
@@ -158,7 +160,7 @@ export async function GET(request: Request) {
 
     const res = await fetch(url, {
       headers: {
-        "User-Agent": "YadadriToursAndTravels/1.0 (https://yadadritoursandtravels.com)",
+        "User-Agent": `YadadriToursAndTravels/1.0 (${SITE_URL})`,
         "Accept-Language": "en",
       },
       cache: "no-store",

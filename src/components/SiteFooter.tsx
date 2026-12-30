@@ -8,7 +8,7 @@ import {
   servicesList,
   siteInfo,
 } from "@/data/siteData";
-import { socialLinks } from "@/lib/seoConfig";
+import { CANONICAL_HOST, socialLinks } from "@/lib/seoConfig";
 
 export function SiteFooter() {
   return (
@@ -295,7 +295,9 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-navy-foreground/75 sm:flex-row">
-          <p>© 2026 {siteInfo.fullBrand}. All rights reserved.</p>
+          <p>
+            © 2026 {siteInfo.fullBrand} ({CANONICAL_HOST}). All rights reserved.
+          </p>
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link href="/privacy" className="transition hover:text-white">
               Privacy Policy
