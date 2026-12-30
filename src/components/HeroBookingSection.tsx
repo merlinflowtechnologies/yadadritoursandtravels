@@ -842,8 +842,8 @@ export function HeroBookingSection() {
 
               <div className="animate-float-3d relative aspect-[16/10] w-full overflow-hidden rounded-[28px] border-2 border-white/20 shadow-2xl">
                 <Image
-                  src="/images/fleet-brezza-threequarter.jpg"
-                  alt="Maruti Suzuki Vitara Brezza pearl white compact SUV ready for Hyderabad and temple journeys"
+                  src="/images/fleet-urbania-rear.jpg"
+                  alt="Force Motors Urbania luxury group van with Yadadri Tours & Travels branding"
                   fill
                   priority
                   className="object-cover"
@@ -866,8 +866,8 @@ export function HeroBookingSection() {
 
               <div className="animate-float-3d-inset relative -mt-9 ml-2 aspect-[16/10] w-36 overflow-hidden rounded-2xl border-2 border-navy-foreground/95 shadow-2xl sm:-mt-16 sm:ml-6 sm:w-52">
                 <Image
-                  src="/images/fleet-urbania-rear.jpg"
-                  alt="Force Motors Urbania luxury group van with Yadadri Tours & Travels branding"
+                  src="/images/fleet-brezza-threequarter.jpg"
+                  alt="Maruti Suzuki Vitara Brezza pearl white compact SUV ready for Hyderabad and temple journeys"
                   fill
                   className="object-cover"
                   sizes="(max-width: 640px) 144px, 220px"
